@@ -4,15 +4,13 @@
 <meta charset="utf-8">
 <title>Kalorije</title>
 <meta name="claude:search" content="Osebni dnevnik kalorij v slovenščini. Velika številka in skleda, ki se polni, pokažeta, koliko je treba danes še pojesti do dnevnega cilja kalorij in beljakovin. Obrok sestaviš iz sestavin, stalnega dodaš z enim dotikom, ob sobotah pa vpišeš težo. Calorie tracker, food log, eating enough.">
-<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#c0e6fd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b3554" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-@font-face{font-family:Baloo;font-weight:700;src:url(baloo-ext.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
-@font-face{font-family:Baloo;font-weight:700;src:url(baloo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
 :root{color-scheme:light dark;
 --bg:light-dark(#fff,#000f22);--ink:light-dark(#000f22,#c0e6fd);--soft:light-dark(#3f6593,#80aad3);
 --hero:light-dark(#c0e6fd,#1b3554);--big:light-dark(#1b3554,#c0e6fd);--heroink:light-dark(#000f22,#c0e6fd);
@@ -22,9 +20,9 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,Roboto,sans-serif;overflow-x:clip}
-h2,.num,.font{font-family:Baloo,system-ui,sans-serif;font-weight:700}
-h2{font-size:24px;line-height:1.1;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip}
+h2,.num,.font{font-weight:700;letter-spacing:-.02em}
+h2{font-size:22px;line-height:1.2;margin:0}
 p{margin:0}
 button,input,select{font:inherit;color:inherit}
 button{min-height:44px;border:0;border-radius:12px;background:none;cursor:pointer;padding:0 14px}
@@ -36,13 +34,13 @@ input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--btn);fle
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .soft{color:var(--soft);font-size:15px}
 
-header{background:var(--hero);color:var(--heroink);padding:8px 16px 0;text-align:center;overflow:hidden}
+header{background:var(--hero);color:var(--heroink);padding:max(8px,env(safe-area-inset-top,0px)) 16px 0;text-align:center;overflow:hidden}
 header button{padding:0}
 .days{display:flex;align-items:center}
 .days button{width:44px;display:grid;place-items:center}
 .days button:disabled{opacity:.3;cursor:default}
 #day{font-size:20px;min-width:6.5em}
-#left{font-size:clamp(68px,21vw,104px);line-height:.95;color:var(--big);margin-top:10px}
+#left{font-size:clamp(60px,19vw,96px);line-height:1.05;letter-spacing:-.04em;color:var(--big);margin-top:10px}
 #eaten{margin:4px 0 10px}
 #prot{max-width:340px;margin:0 auto 12px;text-align:left}
 #prot i{display:block;height:10px;border-radius:5px;background:var(--track);overflow:hidden;margin-top:4px}
@@ -52,7 +50,7 @@ header svg.bowl{display:block;width:min(66%,300px);margin:0 auto -14px}
 #steam{opacity:0;transition:opacity .6s}
 .full #steam{opacity:1}
 
-main{max-width:620px;margin:auto;padding:26px 16px 120px;display:grid;gap:34px}
+main{max-width:620px;margin:auto;padding:26px 16px calc(120px + env(safe-area-inset-bottom,0px));display:grid;gap:34px}
 #bar{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
 #bar button{display:block;width:100%;max-width:588px;height:56px;margin:auto;font-size:18px;border-radius:16px}
 body:has(main input:focus) #bar{display:none}
@@ -60,7 +58,7 @@ body:has(main input:focus) #bar{display:none}
 .seg label{position:relative;display:grid;place-items:center;min-height:46px;border-radius:11px;font-weight:600;text-align:center;line-height:1.2;padding:4px 8px}
 .seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 .seg label:has(:checked){background:var(--btn);color:var(--btnink)}.seg label:has(:focus-visible){outline:3px solid var(--mark);outline-offset:2px}
-#b-kcal,#b-prot{font:700 24px Baloo,system-ui,sans-serif}
+#b-kcal,#b-prot{font-size:22px;font-weight:700}
 .check{display:flex;align-items:center;gap:10px;min-height:44px}
 #meals{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin-top:10px}
 #meals button{background:var(--tile);text-align:left;padding:12px 14px;min-height:78px;overflow-wrap:anywhere;line-height:1.25;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
@@ -106,8 +104,8 @@ label.f{display:grid;gap:4px;font-weight:600}
 #toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);border-radius:14px;padding:4px 8px 4px 18px;min-height:52px;display:flex;align-items:center;gap:8px;z-index:5}
 #undo{flex:none}
 #warn{background:#000f22;color:#fff;font-weight:600;border-bottom:4px solid #5b86b6;padding:12px 16px}
-@media(max-width:600px){#build,#calcd,#settings{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;padding:16px}
-#b-sum{bottom:-16px;margin:0 -16px;padding:12px 16px}}
+@media(max-width:600px){#build,#calcd,#settings{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;padding:max(16px,env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
+#b-sum{bottom:calc(-16px - env(safe-area-inset-bottom,0px));margin:0 -16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}}
 @media(min-width:860px){
 #app{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:100vh}
 header{position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
@@ -535,9 +533,9 @@ function renderWeight() {
   $('ask-p').textContent = last ? `Zadnjič ${kg(last.kg)} kg (${nice(last.day)}). Najbolje zjutraj, pred zajtrkom.` : 'To bo izhodišče za tvoj bulk. Potem te vprašam vsako soboto.';
   $('w-now').textContent = last ? `${kg(last.kg)} kg` : '';
   const diff = last ? last.kg - ws[0].kg : 0;
-  $('w-text').textContent = !last ? 'Ni še meritev.' : ws.length < 2 ? `Začetek ${nice(last.day)}. Graf se pokaže po drugi meritvi.` : `${diff > 0 ? '+' : diff < 0 ? '−' : ''}${kg(Math.abs(diff))} kg od ${nice(ws[0].day)}`;
+  $('w-text').textContent = !last ? 'Ni še meritev.' : ws.length < 2 ? `Začetek ${nice(last.day)} Graf se pokaže po drugi meritvi.` : `${diff > 0 ? '+' : diff < 0 ? '−' : ''}${kg(Math.abs(diff))} kg od ${nice(ws[0].day)}`;
   $('chart').hidden = ws.length < 2; $('w-more').hidden = !last;
-  $('all').innerHTML = [...ws].reverse().map(w => `<li class="row"><span>${nice(w.day)}${w.day.slice(0, 4)}</span><span><b>${kg(w.kg)} kg</b> <button class="del" data-day="${w.day}">Izbriši</button></span></li>`).join('');
+  $('all').innerHTML = [...ws].reverse().map(w => `<li class="row"><span>${nice(w.day)} ${w.day.slice(0, 4)}</span><span><b>${kg(w.kg)} kg</b> <button class="del" data-day="${w.day}">Izbriši</button></span></li>`).join('');
   const r = pace(), pct = r === null ? 0 : r / last.kg * 100, bump = Math.min(9999, state.goal + 150);
   $('advice').hidden = r === null;
   if (r !== null) {

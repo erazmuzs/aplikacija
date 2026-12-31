@@ -34,7 +34,7 @@ const tw=i=>w.textContent('#'+i),go=async d=>{await w.clock.setSystemTime(new Da
 await w.goto(U);await w.evaluate(()=>localStorage.setItem('kalorije-v1',JSON.stringify({version:1,goal:2600,goalSet:true,samples:true,entries:[{id:'a',name:'Juha',kcal:300,day:'2027-01-06',at:1}],meals:[{id:'m',name:'Moj',kcal:500},{id:'s',name:'Banana',kcal:105,prot:1},{id:'z',name:'Sendvič',kcal:470,prot:22}]})));await w.reload();
 assert.equal(await tw('left'),'2.300');assert.match(await tw('meals'),/^Moj500 kcalSendvič470 kcal · 22 g$/);ok('stari podatki se odprejo');
 await w.fill('#ask-kg','70,0');await w.click('#askform .main');assert(await w.locator('#ask').isHidden());
-await go(8);assert(await w.locator('#ask').isHidden());await go(9);assert.match(await tw('ask-t'),/Sobota/);
+assert.equal(await tw('w-text'),'Začetek 6. 1. Graf se pokaže po drugi meritvi.');await go(8);assert(await w.locator('#ask').isHidden());await go(9);assert.match(await tw('ask-t'),/Sobota/);
 await w.fill('#ask-kg','7');await w.click('#askform .main');assert(await w.locator('#ask').isVisible());
 await w.fill('#ask-kg','70.1');await w.click('#askform .main');await go(11);assert(await w.locator('#ask').isHidden());
 await go(17);assert.match(await tw('ask-t'),/ta teden/);await w.click('#ask-skip');assert(await w.locator('#ask').isHidden());
