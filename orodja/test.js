@@ -11,7 +11,7 @@ const nov=async(ime,kcal,prot,stalen)=>{await p.click('#compose');await p.click(
 await p.goto(U);await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForTimeout(500);
 assert.equal(await t('left'),'2.500');assert.match(await t('ask-t'),/začetku/);await p.screenshot({path:shots+'/1.png'});
 assert.equal(await p.locator('#meals button').count(),0);await nov('Kosmiči','400','16',true);await nov('Menza <b>x','620','40',true);
-assert.equal(await t('left'),'1.480');assert.equal(await p.locator('#meals button').count(),2);assert.equal(await t('prot-n'),'56 g');assert.equal(await t('sum'),'1.020');assert.equal(await t('goalt'),'/2.500');assert.equal(await t('prot-l')+await t('prot-g'),'74/130');ok('vnos');
+assert.equal(await t('left'),'1.480');assert.equal(await p.locator('#meals button').count(),2);assert.equal(await t('prot-n'),'56');assert.equal(await t('sum'),'1.020');assert.equal(await t('togo'),'Manjka še 1.480 kcal in 74 g');ok('vnos');
 await p.waitForTimeout(700);await p.screenshot({path:shots+'/2.png',fullPage:true});
 await p.click('#undo');assert.equal(await t('left'),'2.100');ok('razveljavi');
 await p.reload();assert.equal(await t('left'),'2.100');ok('ostane po odprtju');
@@ -25,7 +25,7 @@ await p.fill('#ask-kg','70,5');await p.click('#askform .main');await p.click('#o
 assert.match(await t('result-text'),/2\.700.*125 g/);await p.screenshot({path:shots+'/3.png'});await p.click('#usegoal');assert.equal(await t('left'),'2.100');assert(await p.locator('#temp').isHidden());await p.reload();await p.click('#opencalc');assert.equal(await p.inputValue('#c-h'),'180');await p.keyboard.press('Escape');ok('izracun');
 await p.click('#openset');const [d]=await Promise.all([p.waitForEvent('download'),p.click('#export')]);const f=shots+'/k.json';await d.saveAs(f);
 await p.evaluate(()=>localStorage.clear());await p.reload();assert.equal(await t('left'),'2.500');await p.setInputFiles('#file',f);await p.waitForTimeout(200);assert.equal(await t('left'),'2.100');ok('kopija');
-await nov('','3000','',false);assert(await p.locator('#once-box').isHidden());assert.equal(await t('left'),'Dovolj!');await p.emulateMedia({colorScheme:'dark'});await p.waitForTimeout(800);await p.screenshot({path:shots+'/4.png'});
+await nov('','3000','',false);assert(await p.locator('#once-box').isHidden());assert.equal(await t('left'),'Dovolj!');assert.match(await t('togo'),/Še \d+ g beljakovin/);await p.emulateMedia({colorScheme:'dark'});await p.waitForTimeout(800);await p.screenshot({path:shots+'/4.png'});
 assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),360);
 // sobote, z nastavljenim datumom; zacetek s podatki v obliki prve razlicice
 const c2=await b.newContext({viewport:{width:360,height:780},deviceScaleFactor:2,hasTouch:true});const w=await c2.newPage();w.on('pageerror',e=>errs.push(e.message));

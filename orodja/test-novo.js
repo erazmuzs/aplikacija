@@ -39,7 +39,7 @@ await p.click('#compose');await p.click('#go-sets');await p.click('#set-new');aw
 await p.click('#compose');await p.click('#go-sets');await p.click('#sets button');assert.equal(await t('sum'),'2.770');assert.equal(await t('left'),'Dovolj!');assert.equal(await p.locator('#conf').count(),1);await p.click('#undo');assert.equal(await t('sum'),'1.560');
 await p.click('#compose');await p.click('#go-sets');await drzi('#sets button');assert.equal(await p.inputValue('#set-name'),'Faks');await p.click('#set-del');assert.equal((await st()).sets.length,0);ok('kompleti');
 // predlogi
-await drzi('#meals button');await p.selectOption('#b-min','30');await p.click('#b-save');await p.click('#what-go');assert.match(await t('what-c'),/Najboljše ujemanje/);assert.match(await t('what-c'),/Večerna rešitev/);await p.click('[data-min="30"]');assert.match(await t('what-c'),/Skyr/);
+await p.click('#what-go');assert.match(await t('what-c'),/Najboljše ujemanje/);assert.match(await t('what-c'),/Večerna rešitev/);
 await p.locator('[data-home]').first().click();assert.match(await t('what-c'),/Imaš vse/);assert.equal((await st()).home.length,1);await p.locator('#what-c .dark button').click();assert((await st()).entries.length===4);ok('kaj naj pojem');
 // niz z enim slabim dnem, stari cilj velja za stare dni, pregled, kopija, tema
 await p.evaluate(()=>{const e=[];for(let i=1;i<=12;i++){if(i===4)continue;e.push({id:'x'+i,name:'Dan',kcal:2500,prot:130,day:`2027-01-${String(20-i).padStart(2,'0')}`,at:1})}localStorage.setItem('kalorije-v1',JSON.stringify({version:2,goal:2500,goalSet:true,entries:e,meals:[],weights:[{day:'2026-12-10',kg:70},{day:'2027-01-16',kg:71.1}]}))});await p.reload();
