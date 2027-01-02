@@ -11,7 +11,7 @@ const nov=async(ime,kcal,prot,stalen)=>{await p.click('#compose');await p.click(
 await p.goto(U);await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForTimeout(500);
 assert.equal(await t('left'),'2.500');assert.match(await t('ask-t'),/začetku/);await p.screenshot({path:shots+'/1.png'});
 assert.equal(await p.locator('#meals button').count(),0);await nov('Kosmiči','400','16',true);await nov('Menza <b>x','620','40',true);
-assert.equal(await t('left'),'1.480');assert.equal(await p.locator('#meals button').count(),2);assert.equal(await t('prot-n'),'56 g');assert.equal(await t('sum'),'1.020');ok('vnos');
+assert.equal(await t('left'),'1.480');assert.equal(await p.locator('#meals button').count(),2);assert.equal(await t('prot-n'),'56 g');assert.equal(await t('sum'),'1.020');assert.equal(await t('goalt'),'/2.500');assert.equal(await t('prot-l')+await t('prot-g'),'74/130');ok('vnos');
 await p.waitForTimeout(700);await p.screenshot({path:shots+'/2.png',fullPage:true});
 await p.click('#undo');assert.equal(await t('left'),'2.100');ok('razveljavi');
 await p.reload();assert.equal(await t('left'),'2.100');ok('ostane po odprtju');

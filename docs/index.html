@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Kalorije</title>
-<meta name="claude:search" content="Osebni dnevnik kalorij v slovenščini. Velika številka pokaže, koliko je danes pojedeno in koliko manjka do cilja kalorij in beljakovin. Stalni obrok dodaš z enim dotikom, izdelek s črtno kodo, niže so zadnjih 7 dni, značke in teža. Svetla in temna tema. Calorie tracker, food log, eating enough.">
+<meta name="claude:search" content="Osebni dnevnik kalorij v slovenščini. Veliki številki pokažeta, koliko kalorij in beljakovin danes še manjka do cilja. Stalni obrok dodaš z enim dotikom, izdelek s črtno kodo, niže so zadnjih 7 dni, značke in teža. Svetla in temna tema. Calorie tracker, food log, eating enough.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000f22" media="(prefers-color-scheme: dark)">
@@ -44,12 +44,14 @@ header{padding:max(6px,env(safe-area-inset-top,0px)) 16px 0}
 .days button,.ib{width:44px;padding:0;display:grid;place-items:center}
 .days button:disabled{opacity:.3;cursor:default}
 #day{font-size:17px;font-weight:600;min-width:4.6em;text-align:center}
-#big{display:block;width:100%;text-align:left;padding:10px 0 8px;border-radius:0}
-#sum{display:block;font-size:clamp(100px,36vw,160px);line-height:.95;letter-spacing:-.02em;transition:color .3s}
-#big>.row{margin-top:6px;font-size:18px}
-#more{display:flex;align-items:center;gap:2px;color:var(--soft);font-size:15px;white-space:nowrap}#more svg{width:18px;height:18px}
+#big{display:block;width:100%;text-align:left;padding:14px 0 6px;border-radius:0}
+.nums{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}.nums>span>span{display:block}
+.nums .num{white-space:nowrap;line-height:.95;letter-spacing:-.02em}.nums small{font-size:clamp(17px,5.5vw,28px);letter-spacing:0;color:var(--soft)}
+#left{font-size:clamp(56px,18.6vw,100px)}#prot-l{font-size:clamp(36px,11.6vw,62px)}#left.done{font-size:clamp(46px,15.5vw,80px)}#prot-l.done{font-size:clamp(28px,8.6vw,46px)}
+#lefttext,#prot-t{margin:5px 0 9px;line-height:1.2}
+#more{display:flex;align-items:center;gap:3px;color:var(--soft);font-size:15px;margin-top:12px}#more>:first-child{flex:1}#more b{color:var(--ink)}#more svg{width:18px;height:18px}
 .bar{display:block;height:10px;border-radius:5px;background:var(--tile2);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--btn);border-radius:5px;transition:width .6s}
-#prot{margin-top:16px}#prot .row{align-items:baseline;margin-bottom:6px}#prot-n{font-size:34px;line-height:1}#prot .bar i{background:var(--mark)}
+#prot .bar i{background:var(--mark)}
 
 main{padding:22px 16px calc(130px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(0,1fr);gap:34px}
 #bar{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 20%)}
@@ -139,12 +141,12 @@ label.f{display:grid;gap:4px;font-weight:600}
     <button id="openset" class="ib" aria-label="Nastavitve"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg></button>
   </div>
   <button id="big" aria-haspopup="dialog">
-    <span id="sum" class="num"></span>
-    <span class="row"><span id="goalt"></span><span id="more"><span id="count"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></span>
+    <span class="nums" aria-live="polite">
+      <span><span class="num"><span id="left"></span><small id="goalt"></small></span><span id="lefttext"></span><span class="bar"><i id="kcal-b"></i></span></span>
+      <span id="prot"><span class="num"><span id="prot-l"></span><small id="prot-g"></small></span><span id="prot-t"></span><span class="bar"><i id="prot-b"></i></span></span>
+    </span>
+    <span id="more"><span>Pojedeno <b><span id="sum"></span> kcal</b> in <b id="prot-n"></b></span><span id="count"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
   </button>
-  <span class="bar"><i id="kcal-b"></i></span>
-  <p id="lefttext" aria-live="polite" style="margin-top:6px;font-size:18px"></p>
-  <div id="prot"><div class="row"><span><b id="prot-n" class="num"></b> <span id="prot-t"></span></span><b id="prot-l"></b></div><span class="bar"><i id="prot-b"></i></span></div>
   <p id="temp"><button id="temp-btn" class="link" style="margin-left:-8px">Cilj je še začasen. Nastavi svojega</button></p>
 </header>
 <main>
@@ -563,14 +565,16 @@ function render() {
   $('day').textContent = dayName(day);
   $('next').disabled = day >= today;
   $('sum').textContent = fmt(sum);
-  $('goalt').textContent = `od ${fmt(goal)} kcal`;
   $('count').textContent = list.length ? plural(list.length, 'obrok', 'obroka', 'obroki', 'obrokov') : 'Obroki';
+  $('left').textContent = done ? 'Dovolj!' : fmt(left); $('left').className = done ? 'done' : '';
+  $('goalt').textContent = done ? '' : `/${fmt(goal)}`;
+  $('lefttext').textContent = done ? `cilj ${fmt(goal)} kcal je dosežen` : day === today ? 'kcal še do dovolj' : 'kcal je manjkalo';
   $('kcal-b').style.width = Math.min(100, sum / goal * 100) + '%';
-  $('lefttext').innerHTML = done ? '<b id="left">Dovolj!</b> Cilj je dosežen.' : day === today ? `Še <b id="left">${fmt(left)}</b> kcal do dovolj` : `Manjkalo je <b id="left">${fmt(left)}</b> kcal`;
   const prot = list.reduce((s, e) => s + (e.prot || 0), 0), pl = state.goalP - prot;
   $('prot-n').textContent = `${prot} g`;
-  $('prot-t').textContent = `beljakovin od ${state.goalP}`;
-  $('prot-l').textContent = pl > 0 ? `še ${pl} g` : 'Dovolj!';
+  $('prot-l').textContent = pl > 0 ? pl : 'Dovolj!'; $('prot-l').className = pl > 0 ? '' : 'done';
+  $('prot-g').textContent = pl > 0 ? `/${state.goalP}` : '';
+  $('prot-t').textContent = pl > 0 ? 'g beljakovin še' : 'beljakovin';
   $('prot-b').style.width = Math.min(100, prot / state.goalP * 100) + '%';
   $('temp').hidden = state.goalSet;
 
