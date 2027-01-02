@@ -3,158 +3,160 @@
 <head>
 <meta charset="utf-8">
 <title>Kalorije</title>
-<meta name="claude:search" content="Osebni dnevnik kalorij v slovenščini. Velika številka in skleda, ki se polni, pokažeta, koliko je treba danes še pojesti do dnevnega cilja kalorij in beljakovin. Obrok sestaviš iz sestavin, stalnega dodaš z enim dotikom, ob sobotah pa vpišeš težo. Calorie tracker, food log, eating enough.">
+<meta name="claude:search" content="Osebni dnevnik kalorij v slovenščini. Velika številka pokaže, koliko je danes pojedeno in koliko manjka do cilja kalorij in beljakovin. Stalni obrok dodaš z enim dotikom, izdelek s črtno kodo, niže so zadnjih 7 dni, značke in teža. Svetla in temna tema. Calorie tracker, food log, eating enough.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<meta name="theme-color" content="#c0e6fd" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1b3554" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000f22" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
+@font-face{font-family:"DM Serif Display";src:url(dmserif-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F}
+@font-face{font-family:"DM Serif Display";src:url(dmserif.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
 :root{color-scheme:light dark;
---bg:light-dark(#fff,#000f22);--ink:light-dark(#000f22,#c0e6fd);--soft:light-dark(#3f6593,#80aad3);
---hero:light-dark(#c0e6fd,#1b3554);--big:light-dark(#1b3554,#c0e6fd);--heroink:light-dark(#000f22,#c0e6fd);
---tile:light-dark(#c0e6fd,#1b3554);--line:light-dark(#80aad3,#3f6593);--track:light-dark(#fff,#000f22);
---btn:light-dark(#1b3554,#c0e6fd);--btnink:light-dark(#fff,#000f22);--mark:light-dark(#3f6593,#80aad3);
---bowl:light-dark(#fff,#c0e6fd);--shade:#80aad3}
+--bg:light-dark(#fff,#000f22);--ink:light-dark(#000f22,#e4f4ff);--soft:light-dark(#3f6593,#8fb8dd);
+--tile:light-dark(#e3f3fe,#0e2440);--tile2:light-dark(#c0e6fd,#1b3554);--line:light-dark(#a9cbe8,#2b4c72);--edge:#5b86b6;
+--btn:light-dark(#1b3554,#c0e6fd);--btnink:light-dark(#fff,#000f22);--mark:light-dark(#5b86b6,#80aad3);--f:"DM Serif Display",Georgia,serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip}
-h2,.num,.font{font-weight:700;letter-spacing:-.02em}
-h2{font-size:22px;line-height:1.2;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Roboto,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h2,h3,.num{font-family:var(--f);font-weight:400;letter-spacing:-.01em}
+h2{font-size:25px;line-height:1.15;margin:0}h3{font-size:21px;line-height:1.2;margin:0}
 p{margin:0}
-button,input,select{font:inherit;color:inherit}
-button{min-height:44px;border:0;border-radius:12px;background:none;cursor:pointer;padding:0 14px}
-:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
-input,select{width:100%;height:50px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px}
-input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--btn);flex:none}
-.main{background:var(--btn);color:var(--btnink);font-weight:700;height:50px;padding:0 22px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:14px;background:none;cursor:pointer;padding:0 14px}
+:focus-visible{outline:3px solid var(--edge);outline-offset:2px}
+input,select,textarea{width:100%;height:50px;border:2px solid var(--edge);border-radius:12px;background:var(--bg);padding:0 12px}
+textarea{height:auto;min-height:76px;padding:10px 12px;resize:vertical}
+input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--btn);flex:none}
+.main{background:var(--btn);color:var(--btnink);font-weight:700;min-height:52px;padding:0 22px}
+.sec{background:var(--tile2);font-weight:700;min-height:52px}
 .link{text-decoration:underline;text-underline-offset:3px;padding:0 8px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .soft{color:var(--soft);font-size:15px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hold{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 
-header{background:var(--hero);color:var(--heroink);padding:max(8px,env(safe-area-inset-top,0px)) 16px 0;text-align:center;overflow:hidden}
-header button{padding:0}
-.days{display:flex;align-items:center}
-.days button{width:44px;display:grid;place-items:center}
+header,main{max-width:620px;margin:auto}
+header{padding:max(6px,env(safe-area-inset-top,0px)) 16px 0}
+.days{display:flex;align-items:center;margin-left:-12px}
+.days button,.ib{width:44px;padding:0;display:grid;place-items:center}
 .days button:disabled{opacity:.3;cursor:default}
-#day{font-size:20px;min-width:6.5em}
-#left{font-size:clamp(60px,19vw,96px);line-height:1.05;letter-spacing:-.04em;color:var(--big);margin-top:10px}
-#eaten{margin:4px 0 10px}
-#prot{max-width:340px;margin:0 auto 12px;text-align:left}
-#prot i{display:block;height:10px;border-radius:5px;background:var(--track);overflow:hidden;margin-top:4px}
-#prot i i{margin:0;background:var(--big);width:0;transition:width .6s}
-header svg.bowl{display:block;width:min(66%,300px);margin:0 auto -14px}
-#level{transition:transform .6s cubic-bezier(.3,1.3,.6,1)}
-#steam{opacity:0;transition:opacity .6s}
-.full #steam{opacity:1}
+#day{font-size:17px;font-weight:600;min-width:4.6em;text-align:center}
+#big{display:block;width:100%;text-align:left;padding:10px 0 8px;border-radius:0}
+#sum{display:block;font-size:clamp(100px,36vw,160px);line-height:.95;letter-spacing:-.02em;transition:color .3s}
+#big>.row{margin-top:6px;font-size:18px}
+#more{display:flex;align-items:center;gap:2px;color:var(--soft);font-size:15px;white-space:nowrap}#more svg{width:18px;height:18px}
+.bar{display:block;height:10px;border-radius:5px;background:var(--tile2);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--btn);border-radius:5px;transition:width .6s}
+#prot{margin-top:16px}#prot .row{align-items:baseline;margin-bottom:6px}#prot-n{font-size:34px;line-height:1}#prot .bar i{background:var(--mark)}
 
-main{max-width:620px;margin:auto;padding:26px 16px calc(120px + env(safe-area-inset-bottom,0px));display:grid;gap:34px}
-#bar{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
-#bar button{display:block;width:100%;max-width:588px;height:56px;margin:auto;font-size:18px;border-radius:16px}
+main{padding:22px 16px calc(130px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(0,1fr);gap:34px}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 20%)}
+#bar>div{display:grid;grid-template-columns:78px minmax(0,1fr) 78px;gap:8px;max-width:596px;margin:auto}
+#bar button{min-height:64px;border-radius:16px;line-height:1.15;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700}
+#bar .sec{flex-direction:column;gap:3px;padding:0 2px;font-size:13px;font-weight:600}#bar .main{font-size:19px;padding:0 10px}
 body:has(main input:focus) #bar{display:none}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--tile);border-radius:14px;padding:4px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--tile);border-radius:14px;padding:4px}
 .seg label{position:relative;display:grid;place-items:center;min-height:46px;border-radius:11px;font-weight:600;text-align:center;line-height:1.2;padding:4px 8px}
 .seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
-.seg label:has(:checked){background:var(--btn);color:var(--btnink)}.seg label:has(:focus-visible){outline:3px solid var(--mark);outline-offset:2px}
-#b-kcal,#b-prot{font-size:22px;font-weight:700}
-.check{display:flex;align-items:center;gap:10px;min-height:44px}
-#meals{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin-top:10px}
-#meals button{background:var(--tile);text-align:left;padding:12px 14px;min-height:78px;overflow-wrap:anywhere;line-height:1.25;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
-#meals button:active{transform:scale(.97)}
-#meals b{font-size:20px;line-height:1}
-#meals.edit button{outline:2px dashed var(--soft);outline-offset:-2px}
-#meals small{font-size:14px}
-#ask{background:var(--tile);border-radius:16px;padding:18px;display:grid;gap:12px}
+.seg label:has(:checked){background:var(--btn);color:var(--btnink)}.seg label:has(:focus-visible){outline:3px solid var(--edge);outline-offset:2px}
+#b-kcal,#b-prot,#q-kcal,#q-prot{font-size:22px;font-weight:700}
+#meals{display:grid;gap:9px;margin-top:10px}
+.meal{width:100%;background:var(--tile);border-radius:16px;text-align:left;padding:12px 16px;min-height:68px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;line-height:1.25;overflow-wrap:anywhere}
+.meal:active{transform:scale(.98);background:var(--tile2)}
+.meal .v{text-align:right;white-space:nowrap}.meal .num{font-size:27px;line-height:1}.meal small{display:block;font-size:14px;color:var(--soft);margin-top:2px}.meal .num small{display:inline;font-family:Roboto,system-ui,sans-serif;letter-spacing:0}
+.card{background:var(--tile);border-radius:16px;padding:16px;display:grid;gap:12px}
+.dark{background:var(--btn);color:var(--btnink)}
 #ask form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
-#w-now{font-size:34px;line-height:1.1}
+#w-now{font-size:38px;line-height:1.1}
 #chart{position:relative;margin-top:12px}#chart svg{display:block;width:100%;height:170px;touch-action:pan-y}
 #chart text{font-size:13px;fill:var(--soft)}
 #tip{position:absolute;top:0;background:var(--ink);color:var(--bg);border-radius:8px;padding:3px 9px;font-size:14px;pointer-events:none;white-space:nowrap;transform:translateX(-50%)}
-#advice{background:var(--tile);border-radius:12px;padding:14px;margin-top:12px;display:grid;gap:10px}
+#advice{margin-top:12px}
 summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-#all{list-style:none;margin:0;padding:0}#all li{border-bottom:1px solid var(--line)}
-#b-items,#b-found,#once{list-style:none;margin:0;padding:0}
+ul{list-style:none;margin:0;padding:0}#all li{border-bottom:1px solid var(--line)}
+.bars{position:relative;display:flex;align-items:flex-end;gap:7px;height:150px;padding-bottom:22px;margin-top:14px}.bars.many{gap:2px}
+.bars button{flex:1;min-height:0;height:100%;padding:0;position:relative;border-radius:0;display:flex;align-items:flex-end}.bars button i{display:block;width:100%;min-height:2px;background:var(--mark);border-radius:5px 5px 0 0}.bars .ok i{background:var(--btn)}
+.bars span{position:absolute;left:50%;bottom:-22px;translate:-50% 0;font-size:13px;color:var(--soft);white-space:nowrap}.bars .sel span{color:var(--ink);font-weight:700}
+.bars u{position:absolute;left:0;right:0;border-top:2px dashed var(--ink);opacity:.6;pointer-events:none}
+#pet{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:center}#st-n{font-size:38px;line-height:1.05}
+.badges{display:flex;gap:9px;overflow:auto hidden;scroll-snap-type:x proximity;scrollbar-width:none;margin:14px -16px 0;padding:0 16px}.badges::-webkit-scrollbar{display:none}
+.badges li{flex:none;width:106px;background:var(--tile);border-radius:14px;padding:12px 6px;text-align:center;font-size:14px;line-height:1.2;display:grid;justify-items:center;align-content:start;gap:7px;scroll-snap-align:center}.badges svg{width:46px;height:46px}.badges .no{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--soft)}
 #b-items li{display:grid;grid-template-columns:minmax(0,1fr) 5.4em 44px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 #b-items .g{position:relative}#b-items .g input{padding-right:26px}#b-items .g span{position:absolute;right:11px;top:13px;color:var(--soft)}
 #b-items li>button{padding:0;font-size:26px;line-height:1;color:var(--mark)}
 #b-found button{width:100%;min-height:50px;padding:6px 12px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;border-radius:0;border-bottom:1px solid var(--line)}
 #b-found span:last-child{flex:none}
 #b-own{background:var(--tile);border-radius:14px;padding:14px;display:grid;gap:12px}
-#b-sum{position:sticky;bottom:-20px;background:var(--bg);border-top:1px solid var(--line);margin:0 -20px;padding:12px 20px;font-size:23px;line-height:1.1}
+#b-sum{position:sticky;bottom:-20px;background:var(--bg);border-top:1px solid var(--line);margin:0 -20px;padding:12px 20px;font-size:25px;line-height:1.1}
 fieldset{border:0;margin:0;padding:0;display:grid;gap:4px}legend{font-weight:600;padding:0}
 .pick{display:flex;gap:12px;align-items:center;min-height:52px;line-height:1.3}
 input[type=radio]{width:22px;height:22px;margin:0;accent-color:var(--btn);flex:none}
 #once li{display:flex;border-bottom:1px solid var(--line)}#once li button:first-child{flex:1;padding:8px 0;text-align:left;overflow-wrap:anywhere}
-#list{list-style:none;margin:8px 0 0;padding:0}
-#list button{width:100%;min-height:54px;padding:6px 0;display:grid;grid-template-columns:3.4em 1fr auto;gap:8px;align-items:center;text-align:left;border-radius:0;border-bottom:1px solid var(--line)}
-#list span{overflow-wrap:anywhere}#list b{font-size:20px}
+.lines button,.lines label{width:100%;min-height:56px;padding:6px 0;display:flex;gap:12px;align-items:center;text-align:left;border-radius:0;border-bottom:1px solid var(--line);line-height:1.25;cursor:pointer}
+.lines .g1{flex:1;overflow-wrap:anywhere}.lines b.num{font-size:23px}.lines time{width:3em;flex:none}
+.lines button:active{background:var(--tile)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{background:var(--tile);border-radius:12px;font-weight:600;font-size:15px;line-height:1.2;padding:6px 14px}.chips [aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;font-size:14px}.cal button{min-height:42px;padding:0;border-radius:10px;background:var(--tile);font-weight:600}.cal button:disabled{opacity:.4;cursor:default}.cal .c1{background:var(--tile2)}.cal .c2{background:var(--mark);color:light-dark(#fff,#000f22)}.cal .c3{background:var(--btn);color:var(--btnink)}.cal .now{outline:2px solid var(--ink);outline-offset:1px}
 
-dialog{border:0;border-radius:20px;background:var(--bg);color:var(--ink);width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:20px;overflow:auto}
-dialog::backdrop{background:#000f22b3}
+dialog{border:0;border-radius:20px;background:var(--bg);color:var(--ink);width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:20px;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#000a18b3}
+.sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:620px;max-height:90dvh;border-radius:24px 24px 0 0;border-top:1px solid var(--line);padding:22px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet[open]{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);animation:up .25s}@keyframes up{from{translate:0 60%;opacity:.4}}
+.sheet>.row:first-child h2{font-size:30px}
+.sheet form{display:grid;gap:14px}
 dialog form,dialog section{display:grid;gap:14px}
-dialog section{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
+#settings section{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
 label.f{display:grid;gap:4px;font-weight:600}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.out{border:2px solid var(--line);font-weight:600}
-.del{color:var(--mark);font-weight:600}
+.out{border:2px solid var(--edge);font-weight:600;min-height:52px}
+.del{color:var(--soft);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.tick{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:600}
+#cam{position:relative;background:#000a18;border-radius:16px;overflow:hidden;aspect-ratio:4/3}#cam video{width:100%;height:100%;object-fit:cover;display:block}#cam::after{content:"";position:absolute;inset:26% 12%;border:3px solid #c0e6fd;border-radius:10px}
+#p-img{width:100%;max-height:240px;object-fit:cover;border-radius:16px;display:block}
 #result{background:var(--tile);border-radius:12px;padding:14px;display:grid;gap:10px}
 #result b{font-size:28px;line-height:1.1}
-#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);border-radius:14px;padding:4px 8px 4px 18px;min-height:52px;display:flex;align-items:center;gap:8px;z-index:5}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);background:var(--ink);color:var(--bg);border-radius:14px;padding:4px 8px 4px 18px;min-height:52px;display:flex;align-items:center;gap:8px;z-index:5;line-height:1.25}
 #undo{flex:none}
+#conf{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}#conf i{position:absolute;top:-20px;width:9px;height:15px;animation:co 2.6s linear forwards}@keyframes co{to{translate:var(--x) 110vh;rotate:700deg}}
 #warn{background:#000f22;color:#fff;font-weight:600;border-bottom:4px solid #5b86b6;padding:12px 16px}
 @media(max-width:600px){#build,#calcd,#settings{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;padding:max(16px,env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
 #b-sum{bottom:calc(-16px - env(safe-area-inset-bottom,0px));margin:0 -16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}}
-@media(min-width:860px){
-#app{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:100vh}
-header{position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
-header svg.bowl{margin-top:auto;width:min(92%,520px)}
-main{width:100%;padding-top:40px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <p id="warn" role="alert" hidden></p>
 <div id="app">
-<header id="hero">
+<header>
   <div class="row">
     <div class="days">
-      <button id="prev" aria-label="Prejšnji dan"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <span id="day" class="font"></span>
-      <button id="next" aria-label="Naslednji dan"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button id="prev" aria-label="Prejšnji dan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span id="day"></span>
+      <button id="next" aria-label="Naslednji dan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
-    <button id="openset" class="link">Nastavitve</button>
+    <button id="openset" class="ib" aria-label="Nastavitve"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg></button>
   </div>
-  <div aria-live="polite">
-    <p id="left" class="num"></p>
-    <p id="lefttext" class="font" style="font-size:22px;line-height:1.2"></p>
-    <p id="eaten"></p>
-    <div id="prot"><div class="row"><span id="prot-t"></span><b id="prot-l"></b></div><i><i id="prot-b"></i></i></div>
-  </div>
-  <p id="temp"><button id="temp-btn" class="link">Cilj je še začasen. Nastavi svojega</button></p>
-  <svg class="bowl" viewBox="0 0 320 215" aria-hidden="true">
-    <defs><clipPath id="in"><path d="M20 62H300C296 142 240 197 160 197S24 142 20 62Z"/></clipPath></defs>
-    <g id="steam" fill="none" stroke="var(--heroink)" stroke-width="6" stroke-linecap="round"><path d="M125 48c-12-12 12-20 0-34"/><path d="M160 44c-12-12 12-20 0-34"/><path d="M195 48c-12-12 12-20 0-34"/></g>
-    <path d="M236 100L292 10" stroke="var(--heroink)" stroke-width="11" stroke-linecap="round"/>
-    <rect x="112" y="188" width="96" height="27" fill="var(--shade)"/>
-    <path d="M20 62H300C296 142 240 197 160 197S24 142 20 62Z" fill="var(--bowl)"/>
-    <g clip-path="url(#in)">
-      <g id="level"><path d="M0 8Q20 0 40 8T80 8T120 8T160 8T200 8T240 8T280 8T320 8V220H0Z" fill="#5b86b6"/><circle cx="92" cy="34" r="9" fill="#80aad3"/><circle cx="196" cy="48" r="13" fill="#80aad3"/><circle cx="142" cy="66" r="6" fill="#80aad3"/></g>
-      <path d="M300 62C296 142 240 197 160 197H330V62Z" fill="none"/>
-      <path d="M272 50C270 130 226 190 140 200H330V50Z" fill="#000f22" opacity=".16"/>
-    </g>
-    <rect x="12" y="56" width="296" height="13" rx="6.5" fill="var(--bowl)"/><rect x="12" y="63" width="296" height="6" rx="3" fill="var(--shade)"/>
-  </svg>
+  <button id="big" aria-haspopup="dialog">
+    <span id="sum" class="num"></span>
+    <span class="row"><span id="goalt"></span><span id="more"><span id="count"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></span>
+  </button>
+  <span class="bar"><i id="kcal-b"></i></span>
+  <p id="lefttext" aria-live="polite" style="margin-top:6px;font-size:18px"></p>
+  <div id="prot"><div class="row"><span><b id="prot-n" class="num"></b> <span id="prot-t"></span></span><b id="prot-l"></b></div><span class="bar"><i id="prot-b"></i></span></div>
+  <p id="temp"><button id="temp-btn" class="link" style="margin-left:-8px">Cilj je še začasen. Nastavi svojega</button></p>
 </header>
 <main>
-  <section id="ask" hidden>
+  <section id="ask" class="card" hidden>
     <div><h2 id="ask-t"></h2><p id="ask-p" style="margin-top:6px"></p></div>
     <form id="askform" autocomplete="off"><input id="ask-kg" inputmode="decimal" placeholder="kg" aria-label="Teža v kilogramih" maxlength="5"><button class="main">Shrani</button></form>
     <button id="ask-skip" class="link" style="justify-self:start">Preskoči do naslednje sobote</button>
   </section>
+  <section id="sunday" class="card" hidden><div><h2>Nedelja je</h2><p style="margin-top:4px">Poglej, kako je šel teden.</p></div><button id="sun-go" class="main">Povzetek tedna</button></section>
+  <section id="bk" class="card" hidden><div><h2>Shrani varnostno kopijo</h2><p style="margin-top:4px">Vnosi so samo na tem telefonu. Če ga izgubiš, jih lahko vrneš le iz kopije.</p></div><div class="two"><button id="bk-go" class="main">Shrani</button><button id="bk-no" class="out">Čez en teden</button></div></section>
   <section>
-    <div class="row"><h2>Stalni obroki</h2><button id="editmeals" class="link" aria-pressed="false">Uredi</button></div>
+    <h2>Stalni obroki</h2>
     <p id="mealhint" class="soft"></p>
     <div id="meals"></div>
     <details id="once-box"><summary id="once-t"></summary>
@@ -163,22 +165,84 @@ main{width:100%;padding-top:40px}}
     </details>
   </section>
   <section>
-    <h2 id="listtitle"></h2>
-    <ul id="list"></ul>
-    <p id="empty" class="soft">Ni še vnosov.</p>
+    <h2>Zadnjih 7 dni</h2>
+    <p id="avg7" class="soft"></p>
+    <div id="bars7" class="bars"></div>
+  </section>
+  <section>
+    <div id="pet"><div id="pet-i"></div><div><p id="st-n" class="num"></p><p id="st-t"></p></div></div>
+    <ul id="badges" class="badges"></ul>
   </section>
   <section id="progress">
     <div class="row"><h2>Teža</h2><button id="w-add" class="link">Vpiši težo</button></div>
     <p id="w-now" class="num"></p>
     <p id="w-text" class="soft"></p>
     <div id="chart"><svg id="svg" role="img" aria-label="Graf teže skozi čas"></svg><span id="tip" hidden></span></div>
-    <div id="advice" hidden><p id="advice-t"></p><button id="raise" class="main"></button></div>
+    <div id="advice" class="card" hidden><p id="advice-t"></p><button id="raise" class="main"></button></div>
     <details id="w-more"><summary>Vse meritve</summary><ul id="all"></ul></details>
   </section>
   <button id="opencalc" class="out" style="min-height:54px">Kalkulator kalorij</button>
 </main>
-<div id="bar"><button id="compose" class="main"></button></div>
+<div id="bar"><div><button id="what-go" class="sec"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v7a3 3 0 006 0V3M8 3v18M17 21v-7M17 14c-3 0-3-11 0-11z"/></svg>Kaj naj pojem?</button><button id="compose" class="main"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="compose-t"></span></button><button id="stats-go" class="sec"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Pregled</button></div></div>
 </div>
+
+<dialog id="dayd" class="sheet" aria-labelledby="listtitle">
+  <div class="row"><h2 id="listtitle"></h2><button type="button" class="ib" data-close aria-label="Zapri"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p id="list-s"></p>
+  <ul id="list" class="lines"></ul>
+  <p id="list-h" class="soft">Obrok pridrži, da ga urediš ali izbrišeš.</p>
+  <p id="empty" class="soft">Ni še vnosov.</p>
+</dialog>
+<dialog id="addd" class="sheet" aria-labelledby="add-t">
+  <div class="row"><h2 id="add-t">Dodaj obrok</h2><button type="button" class="ib" data-close aria-label="Zapri"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <form id="quick" class="card" autocomplete="off"><b>Poljubna vsota</b><div class="two"><label class="f">Kalorije (kcal)<input id="q-kcal" inputmode="decimal" maxlength="6"></label><label class="f">Beljakovine (g)<input id="q-prot" inputmode="decimal" maxlength="5"></label></div><button class="main">Dodaj</button></form>
+  <div class="lines"><button type="button" id="go-scan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M17.500 6v12M20.500 6v12"/></svg><span class="g1"><b>Skeniraj črtno kodo</b><br><span class="soft">Podatke lahko popraviš</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" id="go-photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg><span class="g1"><b>Slikaj krožnik</b><br><span class="soft">Kalorije oceni tvoj Claude</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" id="go-sets"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span class="g1"><b>Kompleti</b><br><span class="soft">Več obrokov z enim dotikom</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" id="go-build"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg><span class="g1"><b>Nov obrok</b><br><span class="soft">Iz sestavin ali z vpisom kalorij</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</dialog>
+<dialog id="scan" class="sheet" aria-labelledby="scan-t">
+  <div class="row"><h2 id="scan-t">Skeniraj kodo</h2><button type="button" class="ib" data-go="addd" aria-label="Nazaj"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+  <div id="cam" hidden><video id="video" muted playsinline></video></div>
+  <p id="scan-m" role="status"></p>
+  <form id="codeform" autocomplete="off"><label class="f">Številka pod črtno kodo<span style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px"><input id="s-code" inputmode="numeric" maxlength="14"><button class="sec">Poišči</button></span></label></form>
+  <form id="scanform" autocomplete="off" hidden>
+    <label class="f">Izdelek<input id="s-name" maxlength="60"></label>
+    <div class="two"><label class="f">kcal na 100 g<input id="s-kcal" inputmode="decimal" maxlength="6"></label><label class="f">Beljakovine na 100 g<input id="s-prot" inputmode="decimal" maxlength="5"></label></div>
+    <label class="f">Koliko gramov ali mililitrov<input id="s-g" inputmode="numeric" maxlength="4"></label>
+    <label class="tick"><input type="checkbox" id="s-fav">Dodaj tudi med stalne obroke</label>
+    <button class="main" id="s-add">Dodaj</button><button type="button" id="s-again" class="link">Skeniraj drug izdelek</button>
+  </form>
+</dialog>
+<dialog id="photo" class="sheet" aria-labelledby="photo-t">
+  <div class="row"><h2 id="photo-t">Slikaj krožnik</h2><button type="button" class="ib" data-go="addd" aria-label="Nazaj"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+  <img id="p-img" alt="Slika krožnika" hidden>
+  <div class="two"><button type="button" id="p-cam" class="sec">Slikaj</button><button type="button" id="p-gal" class="out">Izberi sliko</button></div>
+  <input type="file" id="p-file" accept="image/*" capture="environment" hidden><input type="file" id="p-file2" accept="image/*" hidden>
+  <label class="f">Kaj je na krožniku?<textarea id="p-desc" maxlength="500" placeholder="Na primer: velika porcija testenin z mesom"></textarea></label>
+  <button type="button" id="p-send" class="main">Pošlji v Claude</button>
+  <p id="p-m" class="soft" role="status">V seznamu aplikacij izberi Claude. Ko odgovori, odgovor kopiraj in se vrni sem.</p>
+  <button type="button" id="p-paste" class="sec">Prilepi odgovor</button>
+  <label id="p-manual" class="f" hidden>Odgovor prilepi sem<textarea id="p-text"></textarea></label>
+  <form id="photoform" autocomplete="off"><label class="f">Ime<input id="p-name" maxlength="60"></label><div class="two"><label class="f">Kalorije (kcal)<input id="p-kcal" inputmode="decimal" maxlength="6"></label><label class="f">Beljakovine (g)<input id="p-prot" inputmode="decimal" maxlength="5"></label></div><label class="tick"><input type="checkbox" id="p-fav">Dodaj tudi med stalne obroke</label><button class="main">Dodaj v dnevnik</button></form>
+</dialog>
+<dialog id="setsd" class="sheet" aria-labelledby="sets-t">
+  <div class="row"><h2 id="sets-t">Kompleti</h2><button type="button" class="ib" data-go="addd" aria-label="Nazaj"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+  <p id="sets-h" class="soft"></p>
+  <div id="sets" style="display:grid;gap:9px"></div>
+  <button type="button" id="set-new" class="main">Nov komplet</button>
+</dialog>
+<dialog id="setb" class="sheet" aria-labelledby="setb-t">
+  <div class="row"><h2 id="setb-t">Nov komplet</h2><button type="button" class="ib" data-go="setsd" aria-label="Nazaj"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+  <form id="setform" autocomplete="off"><label class="f">Ime kompleta<input id="set-name" maxlength="60"></label>
+  <div><b>Izberi obroke</b><div id="set-list" class="lines"></div></div>
+  <button class="main" id="set-add"></button><button type="button" id="set-save" class="out">Samo shrani</button><button type="button" id="set-del" class="del">Izbriši komplet</button></form>
+</dialog>
+<dialog id="what" class="sheet" aria-labelledby="what-t">
+  <div class="row"><h2 id="what-t">Kaj naj pojem?</h2><button type="button" class="ib" data-close aria-label="Zapri"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="what-c" style="display:grid;gap:22px;grid-template-columns:minmax(0,1fr)"></div>
+</dialog>
+<dialog id="stats" class="sheet" aria-labelledby="stats-t">
+  <div class="row"><h2 id="stats-t">Pregled</h2><button type="button" class="ib" data-close aria-label="Zapri"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="stats-c" style="display:grid;gap:26px;grid-template-columns:minmax(0,1fr)"></div>
+</dialog>
 
 <dialog id="item" aria-labelledby="item-title">
   <form id="itemform" autocomplete="off">
@@ -217,10 +281,11 @@ main{width:100%;padding-top:40px}}
       <div class="row"><button type="button" id="o-no">Prekliči</button><button type="button" id="o-add" class="out" style="background:var(--bg)">Dodaj sestavino</button></div>
     </div>
     <fieldset><legend>Kam ga shranim?</legend>
-      <label class="pick"><input type="radio" name="fav" id="b-fav" value="1"><span><b>Stalni obrok</b><br><span class="soft">Na seznamu na začetni strani</span></span></label>
+      <label class="pick"><input type="radio" name="fav" id="b-fav" value="1"><span><b>Stalni obrok</b><br><span class="soft">Na začetni strani</span></span></label>
       <label class="pick"><input type="radio" name="fav" id="b-once" value="0"><span><b>Enkraten obrok</b><br><span class="soft">Samo v zgodovini, če ga še kdaj ješ</span></span></label>
     </fieldset>
-    <label class="f">Za kateri dan<input type="date" id="b-day"></label>
+    <div class="two"><label class="f">Za kateri dan<input type="date" id="b-day"></label>
+    <label class="f">Čas priprave<select id="b-min"><option value="0">Ni določen</option><option value="2">2 minuti</option><option value="10">10 minut</option><option value="30">Kuhanje</option></select></label></div>
     <button type="button" id="b-del" class="del" style="justify-self:start">Izbriši obrok</button>
     <p id="b-sum" class="num" aria-live="polite"></p>
     <button class="main">Shrani in dodaj v dnevnik</button>
@@ -235,9 +300,10 @@ main{width:100%;padding-top:40px}}
     <label class="f">Beljakovine (g)<input id="goalp" inputmode="numeric" maxlength="3"></label></div>
     <button class="main">Shrani cilj</button>
   </form>
+  <section><h2>Videz</h2><div class="seg" role="radiogroup" aria-label="Videz"><label><input type="radio" name="theme" value="">Kot telefon</label><label><input type="radio" name="theme" value="light">Svetel</label><label><input type="radio" name="theme" value="dark">Temen</label></div></section>
   <section id="backup">
     <h2>Varnostna kopija</h2>
-    <p>Vnosi so shranjeni samo na tem telefonu. Občasno shrani kopijo.</p>
+    <p id="bk-last"></p>
     <div class="two"><button id="export" class="out">Shrani kopijo</button><button id="import" class="out">Naloži kopijo</button></div>
     <input type="file" id="file" accept=".json,application/json" hidden>
   </section>
@@ -434,9 +500,10 @@ const toKg = v => { const n = parseFloat(String(v).trim().replace(',', '.')); re
 const kg = n => n.toLocaleString('sl-SI', {minimumFractionDigits: 1, maximumFractionDigits: 1});
 const nice = k => fromKey(k).toLocaleDateString('sl-SI', {day: 'numeric', month: 'numeric'});
 
+const THEMES = ['', 'light', 'dark'], TIMES = [2, 10, 30];
 const fresh = () => ({
   version: 2, goal: 2500, goalP: 130, goalSet: false, goalAt: '', foods: [], entries: [], weights: [], skip: '',
-  meals: [], body: null
+  meals: [], body: null, sets: [], home: [], theme: '', goals: [], backupAt: '', backupSkip: '', sunday: ''
 });
 const cleanItems = a => a.filter(i => i && i.name && toNum(i.kcal, 9999) !== null).map(i => ({name: String(i.name).slice(0, 60), g: i.g == null ? null : toNum(i.g, 9999) ?? 0, kcal: toNum(i.kcal, 9999), prot: toNum(i.prot, 999)}));
 // Prva različica je imela primere obrokov. Nespremenjene ob posodobitvi odstrani, vse druge pusti.
@@ -451,8 +518,12 @@ function clean(d) {
   return {
     version: 2, goal: toKcal(d.goal) || 2500, goalP: toProt(d.goalP) || 130, goalSet: !!d.goalSet, goalAt: isDay(d.goalAt) ? d.goalAt : '', body: d.body && typeof d.body === 'object' ? d.body : null, skip: isDay(d.skip) ? d.skip : '',
     weights: (Array.isArray(d.weights) ? d.weights : []).filter(w => w && isDay(w.day) && toKg(w.kg)).map(w => ({day: w.day, kg: toKg(w.kg)})).sort((a, b) => a.day < b.day ? -1 : 1),
-    meals: d.meals.filter(ok).map(m => ({...item(m), fav: m.fav !== false, items: Array.isArray(m.items) ? cleanItems(m.items) : []})).filter(m => d.version >= 2 || !isSample(m)),
-    foods: cleanItems(Array.isArray(d.foods) ? d.foods : []).map(({name, kcal, prot}) => ({name, kcal, prot})),
+    meals: d.meals.filter(ok).map(m => ({...item(m), fav: m.fav !== false, min: TIMES.includes(+m.min) ? +m.min : 0, items: Array.isArray(m.items) ? cleanItems(m.items) : []})).filter(m => d.version >= 2 || !isSample(m)),
+    foods: (Array.isArray(d.foods) ? d.foods : []).flatMap(f => cleanItems([f]).map(({name, kcal, prot}) => ({name, kcal, prot, ...(/^\d{6,14}$/.test(f.code) ? {code: String(f.code)} : {})}))),
+    sets: (Array.isArray(d.sets) ? d.sets : []).filter(s => s && Array.isArray(s.ids)).map(s => ({id: String(s.id || uid()), name: String(s.name || 'Komplet').slice(0, 60), ids: s.ids.map(String)})),
+    home: (Array.isArray(d.home) ? d.home : []).map(String), theme: THEMES.includes(d.theme) ? d.theme : '',
+    goals: (Array.isArray(d.goals) ? d.goals : []).filter(g => g && isDay(g.from) && toKcal(g.goal)).map(g => ({from: g.from, goal: +g.goal})).sort((a, b) => a.from < b.from ? -1 : 1),
+    backupAt: isDay(d.backupAt) ? d.backupAt : '', backupSkip: isDay(d.backupSkip) ? d.backupSkip : '', sunday: isDay(d.sunday) ? d.sunday : '',
     entries: d.entries.filter(e => ok(e) && /^\d{4}-\d\d-\d\d$/.test(e.day)).map(e => ({...item(e), day: e.day, at: +e.at || 0}))
   };
 }
@@ -473,48 +544,93 @@ function save() {
   catch { warn('Vnos ni shranjen! Telefon ne dovoli shranjevanja ali pa je zmanjkalo prostora.'); return false; }
 }
 
-let estimateP, state = load(), today = dayKey(new Date()), day = today, editing = false, target = null, before = null, timer, estimate;
+let estimateP, state = load(), today = dayKey(new Date()), day = today, target = null, before = null, timer, estimate;
 
 const when = () => day === shift(today, -1) ? 'včeraj' : nice(day);
+const goalFor = k => state.goals.findLast(g => g.from <= k)?.goal ?? state.goal;
+function byDay() { const o = {}; for (const e of state.entries) { const d = o[e.day] ||= {k: 0, p: 0, n: 0}; d.k += e.kcal; d.p += e.prot || 0; d.n++; } return o; }
+const plural = (n, a, b, c, d) => `${fmt(n)} ${[a, b, c, c][[1, 2, 3, 4].indexOf(n % 100)] ?? d}`;
+const dayName = k => k === today ? 'Danes' : k === shift(today, -1) ? 'Včeraj' : fromKey(k).toLocaleDateString('sl-SI', {weekday: 'short', day: 'numeric', month: 'numeric'});
+function applyTheme() {
+  const t = state.theme, r = document.documentElement; t ? r.dataset.theme = t : delete r.dataset.theme;
+  document.querySelectorAll('meta[name=theme-color]').forEach((m, i) => m.content = (t ? t === 'dark' : i) ? '#000f22' : '#ffffff');
+}
+const mealBtn = m => `<button class="meal hold" data-id="${esc(m.id)}"><span>${esc(m.name || 'Obrok')}</span><span class="v"><b class="num">${fmt(m.kcal)} <small>kcal</small></b>${m.prot == null ? '' : `<small>${m.prot} g beljakovin</small>`}</span></button>`;
 function render() {
-  const list = state.entries.filter(e => e.day === day).sort((a, b) => b.at - a.at);
-  const sum = list.reduce((s, e) => s + e.kcal, 0), left = state.goal - sum, done = left <= 0;
-  const name = day === today ? 'Danes' : day === shift(today, -1) ? 'Včeraj' : fromKey(day).toLocaleDateString('sl-SI', {weekday: 'short', day: 'numeric', month: 'numeric'});
-  $('day').textContent = name;
+  applyTheme();
+  const list = state.entries.filter(e => e.day === day).sort((a, b) => b.at - a.at), goal = goalFor(day);
+  const sum = list.reduce((s, e) => s + e.kcal, 0), left = goal - sum, done = left <= 0;
+  $('day').textContent = dayName(day);
   $('next').disabled = day >= today;
-  $('left').textContent = done ? 'Dovolj!' : fmt(left);
-  $('lefttext').textContent = done ? 'Cilj je dosežen' : day === today ? 'kcal še do dovolj' : 'kcal je manjkalo';
-  $('eaten').textContent = `Pojedeno ${fmt(sum)} od ${fmt(state.goal)} kcal`;
+  $('sum').textContent = fmt(sum);
+  $('goalt').textContent = `od ${fmt(goal)} kcal`;
+  $('count').textContent = list.length ? plural(list.length, 'obrok', 'obroka', 'obroki', 'obrokov') : 'Obroki';
+  $('kcal-b').style.width = Math.min(100, sum / goal * 100) + '%';
+  $('lefttext').innerHTML = done ? '<b id="left">Dovolj!</b> Cilj je dosežen.' : day === today ? `Še <b id="left">${fmt(left)}</b> kcal do dovolj` : `Manjkalo je <b id="left">${fmt(left)}</b> kcal`;
   const prot = list.reduce((s, e) => s + (e.prot || 0), 0), pl = state.goalP - prot;
-  $('prot-t').textContent = `Beljakovine ${prot} od ${state.goalP} g`;
+  $('prot-n').textContent = `${prot} g`;
+  $('prot-t').textContent = `beljakovin od ${state.goalP}`;
   $('prot-l').textContent = pl > 0 ? `še ${pl} g` : 'Dovolj!';
   $('prot-b').style.width = Math.min(100, prot / state.goalP * 100) + '%';
   $('temp').hidden = state.goalSet;
-  $('hero').classList.toggle('full', done);
-  const p = Math.min(1, sum / state.goal);
-  $('level').style.transform = `translateY(${sum ? 184 - 122 * p : 215}px)`;
 
-  $('editmeals').textContent = editing ? 'Končano' : 'Uredi';
-  $('editmeals').setAttribute('aria-pressed', editing);
-  const hasFav = state.meals.some(m => m.fav);
-  $('mealhint').textContent = editing ? 'Tapni obrok, ki ga želiš spremeniti.' : hasFav ? day === today ? 'En dotik doda obrok v dnevnik.' : `En dotik doda obrok za ${when()}.` : 'Tu bodo obroki, ki jih ješ pogosto. Dodaš jih s spodnjim gumbom.';
-  $('editmeals').hidden = !hasFav && !editing;
-  $('compose').textContent = day === today ? 'Dodaj obrok' : `Dodaj obrok za ${when()}`;
-  $('meals').className = editing ? 'edit' : '';
   const fav = state.meals.filter(m => m.fav), once = state.meals.filter(m => !m.fav).reverse(), find = plain($('once-find').value.trim());
-  $('meals').innerHTML = fav.map(m => `<button data-id="${esc(m.id)}"><span>${esc(m.name || 'Obrok')}</span><b class="num">${fmt(m.kcal)} <small>kcal${m.prot == null ? '' : ` · ${m.prot} g`}</small></b></button>`).join('');
+  $('mealhint').textContent = !fav.length ? 'Tu bodo obroki, ki jih ješ pogosto. Dodaš jih s spodnjim gumbom.' : `Dotik doda obrok${day === today ? '' : ` za ${when()}`}, pridržanje ga uredi.`;
+  $('compose-t').textContent = day === today ? 'Dodaj obrok' : `Dodaj za ${when()}`;
+  $('meals').innerHTML = fav.map(mealBtn).join('');
   $('once-box').hidden = !once.length;
   $('once-t').textContent = `Enkratni obroki (${once.length})`;
   $('once-find').hidden = once.length < 6;
   $('once').innerHTML = once.filter(m => plain(m.name).includes(find)).map(m => `<li><button data-add="${esc(m.id)}">${esc(m.name)}<br><span class="soft">${fmt(m.kcal)} kcal${m.prot == null ? '' : ` · ${m.prot} g beljakovin`}</span></button><button class="link" data-edit="${esc(m.id)}">Uredi</button></li>`).join('');
 
-  $('listtitle').textContent = day === today ? 'Danes pojedeno' : 'Pojedeno ta dan';
-  $('empty').hidden = list.length > 0;
+  $('listtitle').textContent = day === today ? 'Danes pojedeno' : `Pojedeno ${when()}`;
+  $('list-s').textContent = done ? `${fmt(sum)} kcal. Cilj je dosežen.` : `${fmt(sum)} kcal. Manjka še ${fmt(left)} kcal, to je ${bureks(left)}.`;
+  $('empty').hidden = list.length > 0; $('list-h').hidden = !list.length;
   $('list').innerHTML = list.map(e => {
-    const t = new Date(e.at), time = dayKey(t) === e.day ? `${t.getHours()}:${String(t.getMinutes()).padStart(2, '0')}` : '';
-    return `<li><button data-id="${esc(e.id)}"><span class="soft">${time}</span><span>${esc(e.name || 'Hiter vnos')}${e.prot == null ? '' : ` <span class="soft">${e.prot} g beljakovin</span>`}</span><b class="num">${fmt(e.kcal)}</b></button></li>`;
+    const t = new Date(e.at), time = dayKey(t) === e.day ? `${t.getHours()}.${String(t.getMinutes()).padStart(2, '0')}` : '';
+    return `<li><button class="hold" data-id="${esc(e.id)}">${time ? `<time class="soft">${time}</time>` : ''}<span class="g1">${esc(e.name || 'Hiter vnos')}${e.prot == null ? '' : `<br><span class="soft">${e.prot} g beljakovin</span>`}</span><b class="num">${fmt(e.kcal)}</b></button></li>`;
   }).join('');
+
+  const D = byDay();
+  $('bars7').innerHTML = bars(7, D); $('avg7').textContent = avgText(7, D);
+  const st = streak(D), q = (D[today]?.k || 0) / goalFor(today);
+  $('pet-i').innerHTML = pet(q);
+  $('st-n').textContent = st ? plural(st, 'dan', 'dneva', 'dni', 'dni') : q >= 1 ? 'Sit' : 'Lačen sem';
+  $('st-t').textContent = st ? `${st === 1 ? 'je cilj dosežen' : 'zapored je cilj dosežen'}. ${q >= 1 ? 'Hrček je danes sit.' : 'Hrček je danes še lačen.'}` : 'Ko dosežeš dnevni cilj, se začne niz in hrček je sit.';
+  $('badges').innerHTML = badges(D).map(([name, , ok, prog, n]) => `<li class="${ok ? '' : 'no'}"><svg viewBox="0 0 48 48" aria-hidden="true">${ok ? '<path d="M15 26l-4 20 13-7 13 7-4-20z" fill="var(--mark)"/>' : ''}<circle cx="24" cy="19" r="17" fill="${ok ? 'var(--btn)' : 'var(--tile2)'}"/><text x="24" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="${ok ? 'var(--btnink)' : 'var(--soft)'}">${n}</text></svg>${name}${ok ? '' : `<span>${prog}</span>`}</li>`).join('');
+  $('sunday').hidden = fromKey(today).getDay() !== 0 || state.sunday === today || !state.entries.some(e => e.day >= shift(today, -6));
+  const first = state.entries.reduce((a, e) => e.day < a ? e.day : a, today), due = state.backupAt || first;
+  $('bk').hidden = state.entries.length < 10 || due > shift(today, -30) || state.backupSkip > today;
   renderWeight();
+}
+// --- Dnevi, niz in značke
+const dayList = n => Array.from({length: n}, (_, i) => shift(today, i - n + 1));
+function bars(n, D) {
+  const ds = dayList(n), g = goalFor(today), top = Math.max(g * 1.12, ...ds.map(d => D[d]?.k || 0));
+  return `<u style="bottom:${22 + 128 * g / top}px"></u>` + ds.map((d, i) => { const k = D[d]?.k || 0, l = n <= 7 ? (d === today ? 'Danes' : fromKey(d).toLocaleDateString('sl-SI', {weekday: 'short'}).replace('.', '')) : (n - 1 - i) % 7 ? '' : nice(d);
+    return `<button data-day="${d}" class="${k >= goalFor(d) ? 'ok' : ''} ${d === day ? 'sel' : ''}" aria-label="${dayName(d)}, ${fmt(k)} kcal"><i style="height:${k / top * 100}%"></i><span>${l}</span></button>`; }).join('');
+}
+function avgOf(n, D) { const v = dayList(n + 1).slice(0, -1).map(d => D[d]?.k).filter(Boolean); return v.length ? Math.round(v.reduce((a, b) => a + b) / v.length) : 0; }
+const avgText = (n, D) => { const a = avgOf(n, D); return a ? `Povprečje prejšnjih dni: ${fmt(a)} kcal. Črta je cilj.` : 'Povprečje se pokaže, ko je vpisan vsaj en cel dan.'; };
+// Koliko doseženih dni zapored do dneva "end". En zgrešen dan na 7 dni niza ne prekine.
+function streak(D, end = today) {
+  const ok = k => (D[k]?.k || 0) >= goalFor(k), first = Object.keys(D).sort()[0];
+  let n = 0, miss = -99, k = end === today && !ok(today) ? shift(today, -1) : end;
+  for (let i = 0; first && k >= first; i++, k = shift(k, -1)) { if (ok(k)) n++; else if (i - miss >= 7) miss = i; else break; }
+  return n;
+}
+function badges(D) {
+  const n = state.entries.length, met = Object.keys(D).filter(k => D[k].k >= goalFor(k)), best = Math.max(0, ...met.map(k => streak(D, k)));
+  const pd = Object.values(D).filter(d => d.p >= state.goalP).length, ws = state.weights, gain = ws.length ? Math.max(...ws.map(w => w.kg)) - ws[0].kg : 0;
+  const c = (name, v, t, s) => [name, v, v >= t, `${v} od ${t}`, s ?? t], g = (name, t) => [name, gain, gain >= t, `${kg(gain)} od ${t} kg`, '+' + t];
+  const all = [c('Prvi obrok', Math.min(n, 1), 1), c('Prvi polni dan', Math.min(met.length, 1), 1), c('10 dni dovolj beljakovin', pd, 10), c('7 dni zapored', best, 7), c('100 obrokov', n, 100), g('Prvi kilogram', 1), c('30 dni zapored', best, 30), g('Trije kilogrami', 3), c('500 obrokov', n, 500), c('100 dni zapored', best, 100), g('Pet kilogramov', 5)];
+  return [...all.filter(b => b[2]).reverse(), ...all.filter(b => !b[2])];
+}
+const bureks = k => `${(k / 870).toLocaleString('sl-SI', {maximumFractionDigits: 1, minimumFractionDigits: 1})} bureka`;   // kos s sirom ≈ 300 g, 870 kcal
+// Hrček: lica in trebuh rastejo z današnjim napredkom.
+function pet(p) {
+  const q = Math.min(1, p), rx = 62 + q * 22, c = '#dba063', d = '#c98a4b', w = '#fff3df', e = (x, y, a, b, f) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`;
+  return `<svg viewBox="18 20 184 178" width="128" role="img" aria-label="${q >= 1 ? 'Sit hrček' : 'Lačen hrček'}" style="display:block">${e(68, 44, 19, 19, d) + e(152, 44, 19, 19, d) + e(68, 46, 10, 10, '#f3b9a6') + e(152, 46, 10, 10, '#f3b9a6') + e(110, 124, rx, 66, c) + e(110, 80, 58 + q * 10, 48, c) + e(110, 140, rx - 22, 44, w) + e(72 - q * 5, 94, 14 + q * 10, 13 + q * 6, w) + e(148 + q * 5, 94, 14 + q * 10, 13 + q * 6, w)}${q >= 1 ? '<path d="M80 74q8-9 16 0M124 74q8-9 16 0" stroke="#2b1a10" stroke-width="5" fill="none" stroke-linecap="round"/>' : e(88, 73, 7, 7, '#2b1a10') + e(132, 73, 7, 7, '#2b1a10') + e(90.5, 70.5, 2.4, 2.4, '#fff') + e(134.5, 70.5, 2.4, 2.4, '#fff')}<path d="M105 86h10l-5 6z" fill="#8a4630"/><path d="${q < .35 ? 'M100 103q10-8 20 0' : 'M98 96q12 12 24 0'}" stroke="#8a4630" stroke-width="3.5" fill="none" stroke-linecap="round"/>${e(88, 128, 12, 9, d) + e(132, 128, 12, 9, d)}<path d="M96 122c4-14 24-14 28 0 2 12-30 12-28 0z" fill="#f2c14b"/>${e(84, 186, 17, 8, d) + e(136, 186, 17, 8, d)}</svg>`;
 }
 // Zadnja sobota (ali danes, če je sobota).
 const saturday = () => shift(today, -((fromKey(today).getDay() + 1) % 7));
@@ -568,14 +684,33 @@ $('svg').onpointermove = $('svg').onpointerdown = ev => {
 $('svg').onpointerleave = () => { $('tip').hidden = true; $('cross')?.removeAttribute('d'); };
 // Vsaka sprememba gre skozi to funkcijo: takoj shrani in ponudi razveljavitev.
 function change(text, fn) {
+  const full = () => state.entries.reduce((s, e) => e.day === today ? s + e.kcal : s, 0) >= state.goal, was = full(), n = state.entries.length;
   before = JSON.stringify(state);
   fn();
   const ok = save();
   render();
   clearTimeout(timer);
+  ([...document.querySelectorAll('dialog[open]')].at(-1) || document.body).append($('toast'));   // vidno tudi nad odprtim oknom
   $('toast').hidden = !ok;
   $('toast-text').textContent = text;
   timer = setTimeout(() => $('toast').hidden = true, 6000);
+  if (ok && state.entries.length > n) { const win = !was && full(); navigator.vibrate?.(win ? [30, 60, 30, 60, 90] : 20); if (win) confetti(); }
+}
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const d = document.createElement('div'); d.id = 'conf';
+  d.innerHTML = Array.from({length: 60}, (_, i) => `<i style="left:${i * 100 / 60}%;--x:${i * 37 % 120 - 60}px;animation-delay:${i * 29 % 600}ms;background:${['#5b86b6', '#c0e6fd', '#1b3554', '#f2c14b'][i % 4]}"></i>`).join('');
+  document.body.append(d); setTimeout(() => d.remove(), 3500);
+}
+// Pridržanje: fn dobi pritisnjen gumb, navaden dotik se takrat ne zgodi.
+function hold(id, fn) {
+  let t, x, y, held = false; const el = $(id), stop = () => clearTimeout(t);
+  const go = b => { if (held) return; stop(); held = true; navigator.vibrate?.(15); fn(b); };
+  el.addEventListener('pointerdown', e => { const b = e.target.closest('.hold'); stop(); held = false; if (!b || e.button) return; x = e.clientX; y = e.clientY; t = setTimeout(() => go(b), 480); });
+  el.addEventListener('pointermove', e => { if (Math.hypot(e.clientX - x, e.clientY - y) > 10) stop(); });
+  for (const n of ['pointerup', 'pointercancel', 'pointerleave']) el.addEventListener(n, stop);
+  el.addEventListener('contextmenu', e => { const b = e.target.closest('.hold'); if (b) { e.preventDefault(); go(b); } });
+  el.addEventListener('click', e => { if (held) { held = false; e.stopPropagation(); e.preventDefault(); } }, true);
 }
 const add = (name, kcal, prot, on = day) => state.entries.push({id: uid(), name, kcal, prot, day: on, at: Date.now()});
 function bad(input, text) { input.setCustomValidity(text); input.reportValidity(); }
@@ -584,13 +719,8 @@ document.addEventListener('input', e => e.target.setCustomValidity?.(''));
 $('undo').onclick = () => { state = JSON.parse(before); save(); render(); $('toast').hidden = true; };
 $('prev').onclick = () => { day = shift(day, -1); render(); };
 $('next').onclick = () => { if (day < today) day = shift(day, 1); render(); };
-$('editmeals').onclick = () => { editing = !editing; render(); };
-$('meals').onclick = e => {
-  const b = e.target.closest('button'); if (!b) return;
-  const m = state.meals.find(x => x.id === b.dataset.id);
-  if (editing) return editMeal(m);
-  addMeal(m);
-};
+$('meals').onclick = e => { const b = e.target.closest('button'); if (b) addMeal(state.meals.find(x => x.id === b.dataset.id)); };
+hold('meals', b => editMeal(state.meals.find(x => x.id === b.dataset.id)));
 const editMeal = m => openBuild(m);
 function addMeal(m) {
   rollover();
@@ -608,16 +738,16 @@ let b = null;
 const storeDraft = () => { if (b.id) return; try { localStorage.setItem(DRAFT, JSON.stringify(b)); } catch {} };
 const dropDraft = () => { try { localStorage.removeItem(DRAFT); } catch {} };
 function openBuild(m) {
-  if (m) b = {id: m.id, name: m.name, fav: m.fav, items: structuredClone(m.items), mode: m.items.length ? 'items' : 'sum', kcal: m.items.length ? '' : String(m.kcal), prot: m.items.length ? '' : String(m.prot ?? '')};
+  if (m) b = {id: m.id, name: m.name, fav: m.fav, min: m.min || 0, items: structuredClone(m.items), mode: m.items.length ? 'items' : 'sum', kcal: m.items.length ? '' : String(m.kcal), prot: m.items.length ? '' : String(m.prot ?? '')};
   else {
-    b = {name: '', fav: true, items: [], mode: 'sum', kcal: '', prot: ''};
-    try { const d = JSON.parse(localStorage.getItem(DRAFT)); if (d && Array.isArray(d.items)) b = {name: String(d.name || ''), fav: d.fav !== false, items: cleanItems(d.items), mode: d.mode === 'sum' ? 'sum' : 'items', kcal: String(d.kcal ?? ''), prot: String(d.prot ?? '')}; } catch {}
+    b = {name: '', fav: true, items: [], mode: 'sum', kcal: '', prot: '', min: 0};
+    try { const d = JSON.parse(localStorage.getItem(DRAFT)); if (d && Array.isArray(d.items)) b = {name: String(d.name || ''), fav: d.fav !== false, min: TIMES.includes(d.min) ? d.min : 0, items: cleanItems(d.items), mode: d.mode === 'sum' ? 'sum' : 'items', kcal: String(d.kcal ?? ''), prot: String(d.prot ?? '')}; } catch {}
   }
   $('b-title').textContent = m ? 'Uredi obrok' : 'Nov obrok';
   $('b-name').value = b.name; $('b-find').value = ''; $('b-found').innerHTML = '';
   $('b-fav').checked = b.fav; $('b-once').checked = !b.fav;
   $('b-own').hidden = true; $('b-ownopen').hidden = false; $('b-del').hidden = !m;
-  $('b-kcal').value = b.kcal; $('b-prot').value = b.prot; $('b-day').max = today; $('b-day').value = day;
+  $('b-min').value = b.min; $('b-kcal').value = b.kcal; $('b-prot').value = b.prot; $('b-day').max = today; $('b-day').value = day;
   $('m-sum').checked = b.mode === 'sum'; $('m-items').checked = b.mode === 'items';
   setMode(); drawItems(); $('build').showModal(); if (!m && !b.name) $('b-name').focus(); $('build').scrollTop = 0;
 }
@@ -648,7 +778,7 @@ function addItem(i) {
   const g = $('b-items').lastElementChild.querySelector('input');
   g && !i.g ? g.focus() : $('b-find').focus();
 }
-$('compose').onclick = () => openBuild();
+$('b-min').onchange = () => { b.min = +$('b-min').value; storeDraft(); };
 $('b-find').oninput = search;
 $('b-found').onclick = e => { const f = found[e.target.closest('button')?.dataset.f]; if (f) addItem({name: f.name, g: 0, kcal: f.kcal, prot: f.prot}); };
 $('b-items').oninput = e => { const n = e.target.dataset.n; if (n) { b.items[n].g = toNum(e.target.value, 9999) || 0; sums(); } };
@@ -707,7 +837,7 @@ function saveBuild(log) {
   rollover(); dropDraftIfNew(); $('build').close();
   if (log) day = on;   // pokaži dan, na katerega je dodan
   change(log ? `Dodano: ${name ? name + ', ' : ''}${fmt(t.kcal)} kcal` : 'Obrok je shranjen', () => {
-    const m = {name, ...t, fav: b.fav, items}, old = state.meals.find(x => x.id === b.id);
+    const m = {name, ...t, fav: b.fav, min: b.min, items}, old = state.meals.find(x => x.id === b.id);
     if (old) Object.assign(old, m); else if (!loose) state.meals.push({id: uid(), ...m});
     if (log) add(name, t.kcal, t.prot, on);
   });
@@ -715,7 +845,237 @@ function saveBuild(log) {
 $('buildform').onsubmit = e => { e.preventDefault(); saveBuild(true); };
 $('b-save').onclick = () => saveBuild(false);
 $('b-del').onclick = () => { const id = b.id; $('build').close(); change('Izbrisano', () => state.meals = state.meals.filter(m => m.id !== id)); };
-$('list').onclick = e => { const b = e.target.closest('button'); if (b) openItem('entries', state.entries.find(x => x.id === b.dataset.id)); };
+hold('list', b => openItem('entries', state.entries.find(x => x.id === b.dataset.id)));
+// --- Okna
+const show = id => { document.querySelectorAll('dialog.sheet[open]').forEach(d => d.close()); $(id).showModal(); $(id).scrollTop = 0; };
+document.addEventListener('click', e => {
+  if (e.target.matches?.('dialog.sheet')) return e.target.close();   // dotik zunaj okna
+  const go = e.target.closest?.('[data-go]')?.dataset.go; if (go) OPEN[go]();
+  const d = e.target.closest?.('.bars [data-day], .cal [data-day]')?.dataset.day; if (d) { day = d; render(); $('stats').close(); scrollTo({top: 0, behavior: 'smooth'}); }
+});
+const OPEN = {addd: () => show('addd'), setsd: () => openSets()};
+$('big').onclick = () => show('dayd');
+$('compose').onclick = () => { rollover(); $('quick').reset(); show('addd'); };
+$('go-build').onclick = () => { $('addd').close(); openBuild(); };
+// Doda enega ali več obrokov v izbrani dan.
+function log(items, text) { rollover(); document.querySelectorAll('dialog.sheet[open]').forEach(d => d.close()); change(text || `Dodano: ${items[0].name || 'Hiter vnos'}, ${fmt(items[0].kcal)} kcal`, () => items.forEach(i => add(i.name, i.kcal, i.prot))); }
+// Prebere kcal in beljakovine iz dveh polj, decimalke zaokroži.
+function pair(k, p) {
+  const kc = toNum($(k).value, 9999), pr = toNum($(p).value, 999);
+  if (!kc || Math.round(kc) < 1) return bad($(k), 'Vpiši število od 1 do 9999.');
+  if ($(p).value.trim() && pr === null) return bad($(p), 'Vpiši grame ali pusti prazno.');
+  return {kcal: Math.round(kc), prot: pr === null ? null : Math.round(pr)};
+}
+$('quick').onsubmit = e => { e.preventDefault(); const v = pair('q-kcal', 'q-prot'); if (v) log([{name: '', ...v}]); };
+// V dnevnik in po želji še med stalne obroke.
+function logNew(m, fav) { const n = fav ? `Dodano in shranjeno med stalne: ${m.name}` : `Dodano: ${m.name || 'Hiter vnos'}, ${fmt(m.kcal)} kcal`; rollover(); document.querySelectorAll('dialog.sheet[open]').forEach(d => d.close());
+  change(n, () => { add(m.name, m.kcal, m.prot); if (fav) state.meals.push({id: uid(), name: m.name, kcal: m.kcal, prot: m.prot, fav: true, min: m.min || 0, items: m.items || []}); m.food && (state.foods = [...state.foods.filter(f => plain(f.name) !== plain(m.food.name) && (!m.food.code || f.code !== m.food.code)), m.food]); }); }
+
+// --- Črtna koda. Na splet gre samo številka kode, baza je Open Food Facts.
+let stream = null, scanning = 0, code = '';
+const stopCam = () => { scanning++; stream?.getTracks().forEach(t => t.stop()); stream = null; $('cam').hidden = true; };
+$('scan').addEventListener('close', stopCam);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopCam(); else if ($('scan').open && $('scanform').hidden) $('go-scan').click(); });
+$('go-scan').onclick = $('s-again').onclick = async () => {
+  if (!$('scan').open) show('scan');
+  stopCam(); const my = scanning; code = '';
+  $('scanform').hidden = true; $('codeform').hidden = false; $('s-code').value = '';
+  if (!('BarcodeDetector' in window) || !navigator.mediaDevices) return $('scan-m').textContent = 'Ta brskalnik ne zna brati kode s kamero. Številko vpiši spodaj.';
+  $('scan-m').textContent = 'Odpiram kamero …';
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'environment', width: {ideal: 1280}}});
+    if (my !== scanning) return s.getTracks().forEach(t => t.stop());
+    stream = s; $('video').srcObject = s; $('cam').hidden = false; await $('video').play();
+    $('scan-m').textContent = 'Kodo daj v okvir.';
+    const det = new BarcodeDetector({formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e']});
+    while (my === scanning) {
+      const r = await det.detect($('video')).catch(() => []);
+      if (my !== scanning) return;
+      if (r[0]) { navigator.vibrate?.(20); stopCam(); return lookup(r[0].rawValue); }
+      await new Promise(ok => setTimeout(ok, 180));
+    }
+  } catch { if (my === scanning) { stopCam(); $('scan-m').textContent = 'Kamera ni na voljo. Dovoli jo v nastavitvah strani ali vpiši številko spodaj.'; } }
+};
+$('codeform').onsubmit = e => { e.preventDefault(); const v = $('s-code').value.replace(/\s/g, ''); if (!/^\d{8,14}$/.test(v)) return bad($('s-code'), 'Vpiši vse številke pod kodo.'); stopCam(); document.activeElement.blur(); lookup(v); };
+// Baza vrača starejšo (nutriments) ali novejšo (nutrition) obliko, beremo obe.
+function product(p) {
+  const n = p?.nutriments || {}, s = p?.nutrition?.aggregated_set, a = s && /^100/.test(s.per || '100g') ? s.nutrients || {} : {}, num = v => v === '' || v == null || !isFinite(v) ? null : +v;
+  const kcal = num(a['energy-kcal']?.value) ?? num(n['energy-kcal_100g']) ?? (num(a['energy-kj']?.value ?? a.energy?.value ?? n.energy_100g) ?? NaN) / 4.184, prot = num(a.proteins?.value) ?? num(n.proteins_100g);
+  return {name: [p?.product_name_sl || p?.product_name || '', String(p?.brands || '').split(',')[0]].filter(Boolean).join(', ').slice(0, 60), kcal: isFinite(kcal) ? Math.round(kcal * 10) / 10 : null, prot: prot === null ? null : Math.round(prot * 10) / 10};
+}
+async function lookup(c) {
+  code = c; const my = ++scanning, known = state.foods.find(f => f.code === c); let f = known, msg = 'Ta izdelek poznaš že od prej. Vpiši količino.';
+  if (!known) {
+    $('scan-m').textContent = 'Iščem izdelek …';
+    try {
+      const r = await fetch(`https://world.openfoodfacts.org/api/v3/product/${c}.json?fields=code,product_name,product_name_sl,brands,nutriments,nutrition`, {signal: AbortSignal.timeout(12000), credentials: 'omit', referrerPolicy: 'no-referrer'});
+      if (!r.ok && r.status !== 404) throw 0;
+      const d = await r.json(); f = d.product ? product(d.product) : null;
+      msg = !f ? 'Tega izdelka ni v bazi. Vpiši ga z embalaže, naslednjič ga aplikacija že pozna.' : f.kcal === null ? 'Izdelek je v bazi, a brez kalorij. Vpiši jih z embalaže.' : 'Najdeno. Primerjaj z embalažo in po potrebi popravi.';
+    } catch { msg = 'Baza se ne odziva ali ni interneta. Podatke lahko vpišeš z embalaže.'; }
+  }
+  if (my !== scanning || !$('scan').open) return;
+  const dec = v => v == null ? '' : String(v).replace('.', ',');
+  $('scan-m').textContent = msg; $('codeform').hidden = true; $('scanform').hidden = false;
+  $('s-name').value = f?.name || ''; $('s-kcal').value = dec(f?.kcal); $('s-prot').value = dec(f?.prot); $('s-g').value = ''; $('s-fav').checked = false; scanSum();
+  (f?.kcal != null ? $('s-g') : $('s-name').value ? $('s-kcal') : $('s-name')).focus();
+}
+const scanItem = () => ({name: $('s-name').value.trim(), g: toNum($('s-g').value, 9999), kcal: toNum($('s-kcal').value, 950), prot: toNum($('s-prot').value, 100)});
+function scanSum() { const i = scanItem(), t = i.g && i.kcal !== null && total([i]); $('s-add').textContent = t ? `Dodaj ${fmt(t.kcal)} kcal${t.prot === null ? '' : ` in ${t.prot} g`}` : 'Dodaj'; }
+$('scanform').oninput = scanSum;
+$('scanform').onsubmit = e => {
+  e.preventDefault(); const i = scanItem();
+  if (!i.name) return bad($('s-name'), 'Vpiši ime izdelka.');
+  if (i.kcal === null) return bad($('s-kcal'), 'Vpiši kalorije na 100 g, največ 950.');
+  if ($('s-prot').value.trim() && i.prot === null) return bad($('s-prot'), 'Vpiši grame beljakovin ali pusti prazno.');
+  if (!i.g) return bad($('s-g'), 'Vpiši količino.');
+  const t = total([i]); if (t.kcal < 1 || t.kcal > 9999) return bad($('s-g'), 'Obrok mora imeti od 1 do 9999 kcal.');
+  logNew({name: i.name, ...t, items: [i], min: 2, food: {name: i.name, kcal: i.kcal, prot: i.prot, ...(code ? {code} : {})}}, $('s-fav').checked);
+};
+
+// --- Slika krožnika. Slika gre samo v aplikacijo, ki jo izbereš ob pošiljanju.
+let pic = null;
+const DESC = KEY + '-slika', HELP = $('p-m').textContent;
+const keepDesc = v => { try { v ? localStorage.setItem(DESC, v) : localStorage.removeItem(DESC); } catch {} };
+$('go-photo').onclick = () => { try { $('p-desc').value = localStorage.getItem(DESC) || ''; } catch {} $('p-manual').hidden = true; $('p-m').textContent = HELP; show('photo'); };
+$('p-cam').onclick = () => $('p-file').click(); $('p-gal').onclick = () => $('p-file2').click();
+$('p-desc').oninput = () => keepDesc($('p-desc').value);
+$('p-file').onchange = $('p-file2').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const im = await createImageBitmap(f), k = Math.min(1, 1400 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+    c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    const b = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .85)); pic = new File([b], 'kroznik.jpg', {type: 'image/jpeg'});
+  } catch { pic = null; return $('p-m').textContent = 'Te slike ni bilo mogoče odpreti. Poskusi z drugo.'; }
+  URL.revokeObjectURL($('p-img').src); $('p-img').src = URL.createObjectURL(pic); $('p-img').hidden = false; $('p-cam').textContent = 'Slikaj znova'; $('p-m').textContent = HELP;
+};
+const ask = () => `Oceni kalorije in beljakovine celotnega obroka${pic ? ' na sliki' : ''}. ${$('p-desc').value.trim() ? `Opis: ${$('p-desc').value.trim()}. ` : ''}Če količina ni jasna, sklepaj po velikosti krožnika. Na kratko napiši, kaj vidiš, zadnja vrstica odgovora pa naj bo točno v tej obliki:\nIME=kratko ime obroka; KCAL=število; BELJAKOVINE=število`;
+$('p-send').onclick = async () => {
+  if (!pic && !$('p-desc').value.trim()) return bad($('p-desc'), 'Dodaj sliko ali opiši, kaj je na krožniku.');
+  const text = ask(), data = pic ? {files: [pic], text} : {text};
+  // Nekatere aplikacije ob sliki izpustijo besedilo, zato je vprašanje tudi kopirano.
+  let copied = false; try { await navigator.clipboard.writeText(text); copied = true; } catch {}
+  const tip = copied ? 'Če v Claudu ni vprašanja, ga prilepi, ker je že kopirano. Ko odgovori, odgovor kopiraj in se vrni sem.' : HELP;
+  if (!navigator.canShare?.(data)) return $('p-m').textContent = copied ? 'Od tu slike ni mogoče poslati. Vprašanje je kopirano: odpri Claude, dodaj sliko in ga prilepi.' : 'Od tu ni mogoče pošiljati. Odpri Claude in tam dodaj sliko.';
+  try { await navigator.share(data); $('p-m').textContent = tip; } catch (e) { $('p-m').textContent = e.name === 'AbortError' ? 'Pošiljanje je preklicano.' : 'Pošiljanje ni uspelo. ' + tip; }
+};
+function readAnswer(t) {
+  const g = k => t.match(new RegExp(k + '\\s*[=:]\\s*\\**\\s*(\\d[\\d.,]*)', 'i'))?.[1], n = v => v === undefined ? null : Math.round(+(/^\d{1,3}(\.\d{3})+$/.test(v) ? v.replace(/\./g, '') : v.replace(/[.,]$/, '').replace(',', '.')));
+  const kcal = n(g('KCAL') ?? t.match(/(\d[\d.]*)\s*kcal/i)?.[1]), prot = n(g('BELJAKOVINE') ?? t.match(/(\d+(?:,\d+)?)\s*g\s+beljakovin/i)?.[1]);
+  if (!(kcal > 0 && kcal < 10000)) return false;
+  $('p-kcal').value = kcal; $('p-prot').value = prot !== null && prot < 1000 ? prot : '';
+  const name = t.match(/IME\s*=\s*([^;\n]+)/i)?.[1].replace(/\*/g, '').trim(); if (name) $('p-name').value = name.slice(0, 60);
+  $('p-m').textContent = 'Ocena je vpisana. Po potrebi jo popravi.'; $('p-manual').hidden = true; return true;
+}
+$('p-paste').onclick = async () => {
+  let t = ''; try { t = await navigator.clipboard.readText(); } catch {}
+  if (t && readAnswer(t)) return;
+  $('p-m').textContent = t ? 'V kopiranem besedilu ni kalorij. Kopiraj cel odgovor ali ga prilepi spodaj.' : 'Odgovor prilepi v spodnje polje.'; $('p-text').value = ''; $('p-manual').hidden = false; $('p-text').focus();
+};
+$('p-text').oninput = () => readAnswer($('p-text').value);
+$('photoform').onsubmit = e => {
+  e.preventDefault(); const v = pair('p-kcal', 'p-prot'), name = $('p-name').value.trim(), fav = $('p-fav').checked; if (!v) return;
+  if (fav && !name) return bad($('p-name'), 'Stalni obrok rabi ime.');
+  logNew({name, ...v}, fav); $('photoform').reset(); keepDesc(''); pic = null; $('p-img').hidden = true; $('p-cam').textContent = 'Slikaj';
+};
+
+// --- Kompleti
+let setId = null, picked = [];
+const setMeals = s => s.ids.map(i => state.meals.find(m => m.id === i)).filter(Boolean), sumOf = ms => ({kcal: ms.reduce((a, m) => a + m.kcal, 0), prot: ms.reduce((a, m) => a + (m.prot || 0), 0)});
+function openSets() {
+  const ss = state.sets.filter(s => setMeals(s).length);
+  $('sets-h').textContent = ss.length ? 'Dotik doda vse obroke, pridržanje komplet uredi.' : 'Komplet združi več obrokov, na primer »dan na faksu«. Potem jih dodaš z enim dotikom.';
+  $('sets').innerHTML = ss.map(s => { const m = setMeals(s), t = sumOf(m); return `<button type="button" class="meal hold" data-id="${esc(s.id)}"><span><b>${esc(s.name)}</b><small>${esc(m.map(x => x.name).join(', '))}</small></span><span class="v"><b class="num">${fmt(t.kcal)}</b><small>${t.prot} g beljakovin</small></span></button>`; }).join('');
+  show('setsd');
+}
+$('go-sets').onclick = openSets;
+$('sets').onclick = e => { const s = state.sets.find(x => x.id === e.target.closest('button')?.dataset.id); if (s) addSet(s.name, setMeals(s)); };
+hold('sets', b => openSet(state.sets.find(s => s.id === b.dataset.id)));
+const addSet = (name, ms) => log(ms, `Dodano: ${name}, ${fmt(sumOf(ms).kcal)} kcal`);
+$('set-new').onclick = () => openSet();
+function openSet(s) {
+  setId = s?.id || null; picked = s ? setMeals(s).map(m => m.id) : [];
+  $('setb-t').textContent = s ? 'Uredi komplet' : 'Nov komplet'; $('set-name').value = s?.name || ''; $('set-del').hidden = !s;
+  const ms = [...state.meals.filter(m => m.fav), ...state.meals.filter(m => !m.fav).reverse()];
+  $('set-list').innerHTML = ms.map(m => `<label><input type="checkbox" value="${esc(m.id)}" ${picked.includes(m.id) ? 'checked' : ''}><span class="g1">${esc(m.name)}</span><span class="soft">${fmt(m.kcal)} kcal</span></label>`).join('') || '<p class="soft" style="padding:10px 0">Najprej shrani kakšen obrok, potem ga tu izbereš.</p>';
+  setSum(); show('setb');
+}
+function setSum() { const t = sumOf(setMeals({ids: picked})); $('set-add').textContent = `Shrani in dodaj ${t.kcal ? fmt(t.kcal) + ' kcal' : ''}`.trim(); }
+$('set-list').onchange = e => { $('set-list').querySelectorAll('input').forEach(i => i.setCustomValidity('')); picked = e.target.checked ? [...picked, e.target.value] : picked.filter(i => i !== e.target.value); setSum(); };
+function saveSet(logIt) {
+  const name = $('set-name').value.trim(), ms = setMeals({ids: picked});
+  if (!name) return bad($('set-name'), 'Vpiši ime kompleta.');
+  if (!ms.length) { const i = $('set-list').querySelector('input'); return i ? bad(i, 'Izberi vsaj en obrok.') : bad($('set-name'), 'Najprej shrani kakšen obrok.'); }
+  rollover(); $('setb').close();
+  change(logIt ? `Dodano: ${name}, ${fmt(sumOf(ms).kcal)} kcal` : 'Komplet je shranjen', () => {
+    const old = state.sets.find(s => s.id === setId); if (old) Object.assign(old, {name, ids: picked}); else state.sets.push({id: uid(), name, ids: picked});
+    if (logIt) ms.forEach(m => add(m.name, m.kcal, m.prot));
+  });
+}
+$('setform').onsubmit = e => { e.preventDefault(); saveSet(true); };
+$('set-save').onclick = () => saveSet(false);
+$('set-del').onclick = () => { $('setb').close(); change('Izbrisano', () => state.sets = state.sets.filter(s => s.id !== setId)); };
+
+// --- Kaj naj pojem?
+const EXTRA = [['Žlica olivnega olja', 119, 0], ['Žlica arašidovega masla', 94, 4], ['Pest oreščkov', 182, 6], ['Kozarec mleka (2,5 dl)', 160, 8], ['Banana', 107, 1], ['Rezina gavde (30 g)', 107, 8]].map(([name, kcal, prot]) => ({name, kcal, prot, min: 2}));
+let minutes = 2, offer = [];
+// Do tri hitre stvari, ki skupaj pridejo najbližje manjkajočim kalorijam.
+function rescue(left) {
+  const pool = [...state.meals.filter(m => TIMES.slice(0, 2).includes(m.min)).slice(-14), ...EXTRA]; let best = null;
+  const tryIt = c => { const k = c.reduce((a, m) => a + m.kcal, 0), s = (k < left ? (left - k) * 2 : k - left) + c.length * 15; if (!best || s < best.s) best = {s, c, k}; };
+  pool.forEach((a, i) => { tryIt([a]); pool.slice(i + 1).forEach((x, j) => { tryIt([a, x]); pool.slice(i + j + 2).forEach(y => tryIt([a, x, y])); }); });
+  return best;
+}
+function drawWhat() {
+  const sum = state.entries.filter(e => e.day === day), t = sumOf(sum), left = goalFor(day) - t.kcal, pl = Math.max(0, state.goalP - t.prot), ms = state.meals, goal = Math.min(Math.max(left, 1), 900), want = left > 0 ? pl * goal / left : 0;
+  offer = [];
+  const o = m => offer.push([m].flat()) - 1, line = (m, note = '') => `<button type="button" data-o="${o(m)}"><span class="g1">${esc(m.name)}${note ? `<br><span class="soft">${note}</span>` : m.prot == null ? '' : `<br><span class="soft">${m.prot} g beljakovin</span>`}</span><b class="num">${fmt(m.kcal)}</b></button>`;
+  const score = m => Math.abs(m.kcal - goal) / goal + .6 * Math.max(0, want - (m.prot || 0)) / Math.max(want, 1), top = [...ms].sort((a, b) => score(a) - score(b))[0];
+  let h = `<p>${left <= 0 ? 'Cilj je že dosežen. Če je še prostora, je tu nekaj idej.' : `Manjka še <b>${fmt(left)} kcal</b>${pl ? ` in <b>${pl} g</b> beljakovin` : ''}. To je ${bureks(left)}.`}</p>`;
+  h += top ? `<div class="card dark"><div><p>Najboljše ujemanje</p><h2 style="margin:4px 0">${esc(top.name)}</h2><p>${fmt(top.kcal)} kcal${top.prot == null ? '' : `, ${top.prot} g beljakovin`}</p></div><button type="button" class="sec" style="color:var(--ink)" data-o="${o(top)}">Dodaj</button></div>` : '<p class="card">Shrani nekaj obrokov, pa ti tu predlagam najboljšega za ta trenutek.</p>';
+  if (left >= 300 && day === today && new Date().getHours() >= 18) { const r = rescue(left); h += `<div class="card"><div><h3>Večerna rešitev</h3><p>${r.c.map(m => esc(m.name)).join(' + ')}</p><p class="soft">Skupaj ${fmt(r.k)} kcal, hitro pripravljeno.</p></div><button type="button" class="sec" data-o="${o(r.c)}">Dodaj vse</button></div>`; }
+  const quick = ms.filter(m => m.min === minutes).sort((a, b) => score(a) - score(b)).slice(0, 5);
+  h += `<div><h3 style="margin-bottom:10px">Koliko časa imaš?</h3><div class="chips">${[[2, '2 minuti'], [10, '10 minut'], [30, 'Kuham']].map(([n, l]) => `<button type="button" data-min="${n}" aria-pressed="${n === minutes}">${l}</button>`).join('')}</div><div class="lines">${quick.map(m => line(m)).join('') || '<p class="soft" style="margin-top:10px">Tu še ni obrokov. Obrok pridrži in mu izberi čas priprave.</p>'}</div></div>`;
+  const ing = [...new Map(ms.flatMap(m => m.items.map(i => [plain(i.name), i.name]))).values()].sort((a, b) => a.localeCompare(b, 'sl')), home = new Set(state.home), miss = m => [...new Set(m.items.map(i => i.name))].filter(n => !home.has(n));
+  const can = ms.filter(m => m.items.length && miss(m).length <= 1 && miss(m).length < new Set(m.items.map(i => i.name)).size + (miss(m).length ? 0 : 1)).sort((a, b) => miss(a).length - miss(b).length).slice(0, 6);
+  h += `<div><h3 style="margin-bottom:10px">Kaj imam doma?</h3>${ing.length ? `<div class="chips">${ing.map(n => `<button type="button" data-home="${esc(n)}" aria-pressed="${home.has(n)}">${esc(n.replace(/ \(.*/, ''))}</button>`).join('')}</div><div class="lines">${can.map(m => line(m, miss(m).length ? `Manjka: ${esc(miss(m)[0])}` : 'Imaš vse')).join('')}</div>` : '<p class="soft">Ko obrok sestaviš iz sestavin, tu označiš, kaj imaš doma, in vidiš, kaj lahko pripraviš.</p>'}</div>`;
+  h += `<div><h3>Malo več kalorij</h3><p class="soft">Dodatki k obroku, ki ga že ješ.</p><div class="lines">${EXTRA.map(m => line(m)).join('')}</div></div>`;
+  const y = $('what').scrollTop; $('what-c').innerHTML = h; $('what').scrollTop = y;
+}
+$('what-go').onclick = () => { rollover(); drawWhat(); show('what'); };
+$('what-c').onclick = e => {
+  const d = e.target.closest('button')?.dataset; if (!d) return;
+  if (d.o) { const c = offer[d.o]; return c.length > 1 ? log(c, `Dodano: ${fmt(sumOf(c).kcal)} kcal`) : log(c); }
+  if (d.min) minutes = +d.min;
+  if (d.home) { state.home = state.home.includes(d.home) ? state.home.filter(x => x !== d.home) : [...state.home, d.home]; save(); }
+  drawWhat();
+};
+
+// --- Pregled
+let month = '', range = 7;
+const SAME = [[.1, 'tablica čokolade'], [.25, 'zavitek masla'], [.5, 'pol litra mleka'], [1, 'liter mleka'], [1.5, 'velika plastenka vode'], [2, 'dva litra mleka'], [3, 'tri vrečke moke'], [4, 'odrasla mačka'], [5, 'vreča krompirja (5 kg)'], [7, 'krogla za bowling'], [10, 'vreča krompirja (10 kg)']];
+function drawStats() {
+  const D = byDay(), avg = avgOf(7, D), st = streak(D), ws = state.weights, last = ws.at(-1), gain = last ? Math.round((last.kg - ws[0].kg) * 10) / 10 : 0;
+  // teden od ponedeljka; ob nedeljah je to cel teden
+  const mon = shift(today, -((fromKey(today).getDay() + 6) % 7)), wk = Array.from({length: 7}, (_, i) => shift(mon, i)).filter(d => D[d] && d <= today), bestD = [...wk].sort((a, b) => D[b].k - D[a].k)[0], wa = ws.filter(w => w.day >= mon).at(-1), wb = ws.filter(w => w.day < mon).at(-1);
+  month ||= today.slice(0, 7); const [y, m] = month.split('-').map(Number), n = new Date(y, m, 0).getDate(), pad = (new Date(y, m - 1, 1).getDay() + 6) % 7;
+  const tops = Object.values(state.entries.filter(e => e.day > shift(today, -30) && e.name).reduce((o, e) => { const t = o[e.name] ||= {name: e.name, k: 0, p: 0, n: 0}; t.k += e.kcal; t.p += e.prot || 0; t.n++; return o; }, {})).sort((a, b) => b.k - a.k).slice(0, 5);
+  const same = SAME.findLast(s => s[0] <= gain + .001);
+  $('stats-c').innerHTML = `<div><p class="num" style="font-size:64px;line-height:1">${avg ? fmt(avg) : '–'}</p><p>${avg ? `kcal na dan v povprečju zadnjih 7 dni. Cilj je ${fmt(state.goal)}.` : 'Povprečje se pokaže, ko je vpisan vsaj en cel dan.'}</p></div>
+  <div><div class="seg" role="radiogroup" aria-label="Obdobje">${[7, 30].map(r => `<label><input type="radio" name="range" value="${r}" ${r === range ? 'checked' : ''}>${r} dni</label>`).join('')}</div><div class="bars ${range > 7 ? 'many' : ''}">${bars(range, D)}</div></div>
+  <div class="card"><h3>Ta teden</h3>${wk.length ? `<p>${plural(wk.filter(d => D[d].k >= goalFor(d)).length, 'dan', 'dneva', 'dnevi', 'dni')} od ${wk.length} s ciljem. Največ: ${fromKey(bestD).toLocaleDateString('sl-SI', {weekday: 'long'})}, ${fmt(D[bestD].k)} kcal.</p><p>Skupaj ${fmt(wk.reduce((a, d) => a + D[d].k, 0))} kcal in ${fmt(wk.reduce((a, d) => a + D[d].p, 0))} g beljakovin.${wa && wb ? ` Teža: ${wa.kg >= wb.kg ? '+' : '−'}${kg(Math.abs(wa.kg - wb.kg))} kg.` : ''}</p>` : '<p>Ta teden še ni vnosov.</p>'}<p>Niz: ${plural(st, 'dan', 'dneva', 'dni', 'dni')}. En slab dan na teden ga ne prekine.</p></div>
+  <div><div class="row" style="margin-bottom:8px"><button type="button" class="ib" data-m="-1" aria-label="Prejšnji mesec">‹</button><h3>${new Date(y, m - 1, 1).toLocaleDateString('sl-SI', {month: 'long', year: 'numeric'})}</h3><button type="button" class="ib" data-m="1" aria-label="Naslednji mesec" ${month >= today.slice(0, 7) ? 'disabled style="opacity:.3"' : ''}>›</button></div>
+  <div class="cal">${['P', 'T', 'S', 'Č', 'P', 'S', 'N'].map(d => `<span class="soft">${d}</span>`).join('')}${'<span></span>'.repeat(pad)}${Array.from({length: n}, (_, i) => { const k = `${month}-${String(i + 1).padStart(2, '0')}`, r = (D[k]?.k || 0) / goalFor(k); return `<button type="button" data-day="${k}" class="${r >= 1 ? 'c3' : r >= .8 ? 'c2' : r > 0 ? 'c1' : ''} ${k === day ? 'now' : ''}" ${k > today ? 'disabled' : ''} aria-label="${i + 1}., ${fmt(D[k]?.k || 0)} kcal">${i + 1}</button>`; }).join('')}</div><p class="soft" style="margin-top:8px">Najmočnejša barva je dosežen cilj. Dotik odpre dan.</p></div>
+  <div><h3>Največ kalorij prinesejo</h3><p class="soft">Zadnjih 30 dni</p><ul class="lines">${tops.map(t => `<li class="row" style="min-height:54px;border-bottom:1px solid var(--line)"><span class="g1">${esc(t.name)}<br><span class="soft">${t.n}×, ${fmt(t.p)} g beljakovin</span></span><b class="num">${fmt(t.k)}</b></li>`).join('') || '<li class="soft">Ni še vnosov z imenom.</li>'}</ul></div>
+  ${same ? `<div class="card"><h3>Koliko je to?</h3><p>Od začetka je na tebi ${kg(gain)} kg več. To je približno toliko kot ${same[1]}.</p></div>` : ''}`;
+}
+$('stats-go').onclick = () => { rollover(); month = ''; drawStats(); show('stats'); };
+$('sun-go').onclick = () => { state.sunday = today; save(); render(); month = ''; drawStats(); show('stats'); };
+$('bk-no').onclick = () => change('Spomnim te čez en teden', () => state.backupSkip = shift(today, 7));
+$('stats-c').onclick = e => { const m = e.target.closest('[data-m]')?.dataset.m; if (!m) return; const [y, n] = month.split('-').map(Number); month = dayKey(new Date(y, n - 1 + +m, 1, 12)).slice(0, 7); drawStats(); };
+$('stats-c').onchange = e => { if (e.target.name === 'range') { range = +e.target.value; drawStats(); } };
+document.querySelectorAll('[name=theme]').forEach(r => r.onchange = () => { state.theme = r.value; save(); applyTheme(); });
+
 
 function openItem(kind, it) {
   target = {kind, id: it?.id};
@@ -738,7 +1098,7 @@ $('itemform').onsubmit = e => {
 $('item-del').onclick = () => { $('item').close(); change('Izbrisano', () => { state[target.kind] = state[target.kind].filter(x => x.id !== target.id); }); };
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
 
-$('openset').onclick = () => { $('goal').value = state.goal; $('goalp').value = state.goalP; $('settings').showModal(); };
+$('openset').onclick = () => { $('bk-last').textContent = `Vnosi so shranjeni samo na tem telefonu. ${state.backupAt ? `Zadnja kopija: ${nice(state.backupAt)}` : 'Kopije še ni.'}`; document.querySelectorAll('[name=theme]').forEach(r => r.checked = r.value === state.theme); $('goal').value = state.goal; $('goalp').value = state.goalP; $('settings').showModal(); };
 // Višina, starost in ostalo se shranijo na telefonu, teža pa je vedno zadnja vpisana meritev.
 const BODY = ['c-age', 'c-sex', 'c-h', 'c-act', 'c-aim'];
 $('opencalc').onclick = $('temp-btn').onclick = () => {
@@ -748,7 +1108,7 @@ $('opencalc').onclick = $('temp-btn').onclick = () => {
   $('c-from').textContent = last ? `Teža je iz zadnje meritve (${nice(last.day)}).` : 'Teže še ni v aplikaciji, zato jo vpiši.';
   $('result').hidden = true; $('calcd').showModal();
 };
-function setGoal(n, p) { $('settings').close(); $('calcd').close(); change(`Dnevni cilj je ${fmt(n)} kcal`, () => { if (n !== state.goal) state.goalAt = today; state.goal = n; state.goalP = p; state.goalSet = true; }); }
+function setGoal(n, p) { $('settings').close(); $('calcd').close(); change(`Dnevni cilj je ${fmt(n)} kcal`, () => { if (n !== state.goal) state.goalAt = today; if (!state.goals.length) state.goals = [{from: '2000-01-01', goal: state.goal}]; state.goals = [...state.goals.filter(g => g.from !== today), {from: today, goal: n}]; state.goal = n; state.goalP = p; state.goalSet = true; }); }
 $('goalform').onsubmit = e => { e.preventDefault(); const n = toKcal($('goal').value), p = toProt($('goalp').value); if (!(n >= 1000)) return bad($('goal'), 'Vpiši število od 1000 do 9999.'); if (!p) return bad($('goalp'), 'Vpiši grame, na primer 130.'); setGoal(n, p); };
 $('calc').onsubmit = e => {
   e.preventDefault();
@@ -780,7 +1140,8 @@ $('weighform').onsubmit = e => { e.preventDefault(); if (weigh($('weigh-kg'))) $
 $('all').onclick = e => { const k = e.target.dataset.day; if (k) change('Meritev je izbrisana', () => state.weights = state.weights.filter(w => w.day !== k)); };
 $('raise').onclick = () => setGoal(+$('raise').dataset.n, state.goalP);
 
-$('export').onclick = () => {
+$('export').onclick = $('bk-go').onclick = () => {
+  state.backupAt = today; save(); render();
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 1)], {type: 'application/json'}));
   a.download = `kalorije-${dayKey(new Date())}.json`; a.click();

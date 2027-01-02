@@ -2,5 +2,6 @@
 - Public repository: never commit personal meals, weights, names or exported backups.
 - User data lives only in localStorage key `kalorije-v1` on the phone. Never rename it; `clean()` must keep accepting data saved by older versions.
 - `sw.js` fetches the newest version first when online and the cached copy when offline. No version bump needed; add new files to `FILES`.
-- Before pushing, run both in parallel: `node orodja/test.js "$PWD/docs" /tmp/shots /tmp/p.html` (first `mkdir -p /tmp/shots; node orodja/preview.js docs /tmp/p.html`) and `node orodja/test-meals.js "$PWD/docs" /tmp/shots`.
+- Before pushing, run all three in parallel: `node orodja/test.js "$PWD/docs" /tmp/shots /tmp/p.html` (first `mkdir -p /tmp/shots; node orodja/preview.js docs /tmp/p.html`), `node orodja/test-meals.js "$PWD/docs" /tmp/shots` and `node orodja/test-novo.js "$PWD/docs"`.
+- `orodja/primer.js` holds invented sample entries for the preview only; they never go into `docs/`.
 - UI text is Slovenian, in plain words.
