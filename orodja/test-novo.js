@@ -26,7 +26,7 @@ await p.click('#undo');assert.equal(await t('sum'),'350');assert.equal(await p.l
 const koda=async k=>{await p.evaluate(()=>{window.__code=null});await p.click('#compose');await p.click('#go-scan');await p.fill('#s-code',k);await p.click('#codeform button');await p.waitForSelector('#scanform:not([hidden])')};
 await koda('3830000000017');await p.fill('#s-kcal','65');await p.fill('#s-g','200');await p.check('#s-fav');await p.click('#s-add');const n=calls;
 await koda('3830000000017');assert.equal(calls,n);assert.equal(await p.inputValue('#s-kcal'),'65');await esc();
-await koda('3830000000024');assert.equal(await p.inputValue('#s-kcal'),'375');assert.equal(await p.inputValue('#s-prot'),'13');await p.click('#s-again');assert(await p.locator('#scanform').isHidden());await esc();assert.equal(await p.evaluate(()=>__tracks),0);
+await koda('3830000000024');assert.equal(await p.inputValue('#s-kcal'),'375');assert.equal(await p.inputValue('#s-prot'),'13');await p.click('#s-again');assert(await p.locator('#scanform').isHidden());await esc();await p.waitForFunction(()=>__tracks===0,null,{polling:50});await new Promise(r=>setTimeout(r,300));assert.equal(await p.evaluate(()=>__tracks),0);
 await koda('3830000000031');assert.match(await t('scan-m'),/ne odziva/);await esc();await koda('3830000000048');assert.match(await t('scan-m'),/ni v bazi/);await esc();ok('crtna koda');
 // slika kroznika
 await p.click('#compose');await p.click('#go-photo');await p.setInputFiles('#p-file2',app+'/icon-512.png');await p.waitForSelector('#p-img:not([hidden])');await p.fill('#p-desc','velika porcija');await p.click('#p-send');await p.waitForFunction(()=>window.__share);
